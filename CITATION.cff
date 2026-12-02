@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "E-Invoice Item Classification"
+abstract: "An open-source system that classifies the free-text line items of electronic invoices into a structured taxonomy of goods and services, through a cascade of a cache, a linear model, a semantic index and a fine-tuned transformer, with confidence thresholds that scale with each line's monetary value. Built by the World Bank Group with a national tax authority."
+authors:
+  - name: "World Bank Group"
+    email: technologyinnovationoffice@worldbankgroup.org
+contact:
+  - name: "World Bank Group, Technology and Innovation Office"
+    email: technologyinnovationoffice@worldbankgroup.org
+repository-code: "https://github.com/WBG-ITS-Innovation/einvoice-classifier"
+url: "https://wbg-its-innovation.github.io/einvoice-classifier/"
+license: MIT
+keywords:
+  - e-invoicing
+  - tax administration
+  - text classification
+  - product classification
+  - machine learning
+  - public sector

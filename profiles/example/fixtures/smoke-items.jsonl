@@ -1,0 +1,6 @@
+{"invoice_id": "SMOKE-1", "line_no": 1, "description": "ACEITE DE OLIVA EXTRA VIRGEN 500 ML", "line_value": "450.00", "currency": "XTS"}
+{"invoice_id": "SMOKE-1", "line_no": 2, "description": "SERVICIO DE MANTENIMIENTO DE AIRE ACONDICIONADO", "line_value": "12500.00", "currency": "XTS"}
+{"invoice_id": "SMOKE-2", "line_no": 1, "description": "CEMENTO GRIS PORTLAND SACO 42.5 KG", "line_value": "385.50", "currency": "XTS"}
+{"invoice_id": "SMOKE-2", "line_no": 2, "description": "HONORARIOS PROFESIONALES AUDITORIA EXTERNA", "line_value": "875000.00", "currency": "XTS"}
+{"invoice_id": "SMOKE-3", "line_no": 1, "description": "PAPEL BOND 8.5X11 RESMA", "line_value": "295.00", "currency": "XTS"}
+{"invoice_id": "SMOKE-3", "line_no": 2, "description": "12345", "line_value": "50.00", "currency": "XTS"}

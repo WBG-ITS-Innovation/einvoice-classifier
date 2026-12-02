@@ -1,0 +1,7 @@
+title: E-Invoice Item Classification
+description: Turning the free-text lines of electronic invoices into structured, analysable data
+theme: jekyll-theme-cayman
+exclude:
+  - runbooks
+  - superpowers
+  - bibliography.bib

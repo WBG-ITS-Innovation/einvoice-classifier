@@ -1,0 +1,22 @@
+# Invented mojibake vocabulary: word, tab, count. A pack builds its own with
+# python -m preprocessor.canonical_measure --build-mojibake-vocabulary.
+algodon	320
+anno	260
+azucar	330
+bateria	280
+boton	310
+camion	600
+electrica	400
+electrico	450
+jabon	340
+lampara	300
+limon	350
+ninno	500
+pantalon	800
+particulas	900
+pequenno	250
+pinna	700
+television	270
+tuberia	290
+valvula	650
+valvulas	300

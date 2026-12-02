@@ -1,0 +1,11 @@
+superpowers
+\bHLD\b
+(?i)private (source )?repositor
+(?i)\bthis repository is private
+lessons\.jsonl
+lessons-report
+docs/history
+HEAD:main
+(?i)chief of staff
+(?i)deploying (authority|pack)
+(?i)\bRevision \d+

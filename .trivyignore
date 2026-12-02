@@ -1,0 +1,11 @@
+# Vulnerabilities the CI image scan is told to accept, one ID per line.
+# The scan already skips findings with no fixed version (ignore-unfixed), so an entry
+# here is only for a fixable HIGH or CRITICAL finding that cannot be fixed yet.
+# Every entry carries, on the comment line above it, why it does not apply or cannot
+# be fixed, who reviewed it and the date, and is removed once the fix can be taken:
+#
+#   # <package> <installed version>: <reason>. Reviewed <name>, YYYY-MM-DD.
+#   CVE-YYYY-NNNNN
+#
+# Reviewed 2026-11-19: no entries needed. Both images scan clean once the base image's
+# Debian packages are upgraded at build time and pip is removed after installation.

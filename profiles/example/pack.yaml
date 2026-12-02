@@ -1,0 +1,7 @@
+name: example
+taxonomy: taxonomy/v1.yaml
+thresholds: thresholds/v1.yaml
+intake_rules: intake_rules/v1.yaml
+mojibake_vocabulary: mojibake_vocabulary.tsv
+llm_prompt: llm_prompt.yaml
+screen_patterns: screen_patterns.yaml

@@ -1,0 +1,6 @@
+.claude/**
+experiments/**
+docs/superpowers/**
+docs/history/**
+models/**
+release/source-repository.txt

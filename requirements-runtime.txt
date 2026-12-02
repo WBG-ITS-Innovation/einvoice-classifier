@@ -1,0 +1,32 @@
+# Runtime dependencies: what the cascade and the CLI import, and nothing else.
+# The image installs only this file. Training pulls pandas, matplotlib and the
+# notebook stack from requirements.txt, which includes this one so the two cannot
+# pin different versions of a shared dependency.
+psycopg[binary]>=3.2
+psycopg-pool>=3.2
+pyyaml
+# The tier-1 model is a scikit-learn pipeline pickled with joblib: unpickling
+# needs its classes importable even though no tier-1 module imports it by
+# name. Two tier-2 modules do import it by name: the index builder, for the
+# isotonic calibrator fit into an index's manifest, and the index evaluator,
+# for macro F1.
+# Floors record the combination this branch was actually built and tested
+# against, so a deployment does not silently drift onto an untested pair.
+scikit-learn>=1.9.1
+joblib>=1.5.3
+numpy>=2.5.2
+# The tier-2 embedding model is an exported ONNX graph plus its tokenizer, so
+# the image needs an inference runtime and a tokenizer and nothing else. torch
+# is deliberately absent: its Linux wheel defaults to the CUDA build, so a
+# CPU-only install needs a second package index, and sentence-transformers
+# resolves weights over the network at load time. Both are costs that land on
+# the deployment rather than on the build.
+# Floors record the combination this branch was actually built and tested
+# against, so a deployment does not silently drift onto an untested pair.
+onnxruntime>=1.29.0
+tokenizers>=0.23.2
+# The tier-3 LLM review sheets are written as xlsx workbooks.
+openpyxl
+# The LLM tier 3 calls Claude on Microsoft Foundry through this SDK's Foundry
+# client; the floor is the version this branch was built and tested against.
+anthropic>=2.8.0

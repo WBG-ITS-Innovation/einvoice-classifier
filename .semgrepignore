@@ -1,0 +1,6 @@
+# Reviewed 2026-11-19.
+# Semgrep reads this file instead of its built-in defaults, which skip every tests/ directory.
+# Tests are code that runs in CI, so they are scanned too; only directories that hold no source are listed.
+# A single accepted finding is waived where it occurs, as `# nosemgrep: <rule-id> - <reason>`, never here.
+data/
+models/

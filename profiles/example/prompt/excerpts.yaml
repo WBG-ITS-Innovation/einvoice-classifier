@@ -1,0 +1,323 @@
+taxonomy_version: v1
+descriptions:
+- id: animales_vivos
+  description: Animales vivos
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: suministros_para_animales_y_plantas
+  description: Suministros para animales y plantas
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: desechos_y_chatarra
+  description: Desechos y chatarra
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: material_mineral
+  description: Material mineral
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: material_textil
+  description: Material textil
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: material_vegetal_industrial
+  description: Material vegetal industrial
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: material_quimico
+  description: Material químico
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: materiales_de_resina_caucho_y_elastomeros
+  description: Materiales de resina, caucho y elastómeros
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: materiales_y_productos_de_papel
+  description: Materiales y productos de papel
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: combustibles_y_aditivos
+  description: Combustibles y aditivos
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: lubricantes_aceites_grasas_y_anticorrosivos
+  description: Lubricantes, aceites, grasas y anticorrosivos
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: maquinaria_y_equipos_de_mineria_petroleo_y_gas
+  description: Maquinaria y equipos de minería, petróleo y gas
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: maquinaria_y_equipo_para_agricultura
+  description: Maquinaria y equipo para agricultura
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: maquinaria_y_equipo_pesado_de_construccion
+  description: Maquinaria y equipo pesado de construcción
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: maquinaria_para_manufactura_y_procesamiento_industrial
+  description: Maquinaria para manufactura y procesamiento industrial
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: maquinaria_accesorios_y_suministros_para_manejo_y_almacenamiento_de_materiales
+  description: Maquinaria, accesorios y suministros para manejo y almacenamiento de
+    materiales
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: vehiculos_y_accesorios
+  description: Vehículos y accesorios
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: alambres_cables_y_arneses_electricos
+  description: Alambres, cables y arneses eléctricos
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: maquinaria_para_generacion_y_distribucion_de_energia
+  description: Maquinaria para generación y distribución de energía
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: herramientas_y_maquinaria_general
+  description: Herramientas y maquinaria general
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: suministros_de_construccion_y_obras_civiles
+  description: Suministros de construcción y obras civiles
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: ferreteria_industrial_y_componentes_de_fijacion
+  description: Ferretería industrial y componentes de fijación
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: suministros_de_manufactura
+  description: Suministros de manufactura
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: suministros_electronicos
+  description: Suministros electrónicos
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: suministros_electricos
+  description: Suministros eléctricos
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: sistemas_de_acondicionamiento
+  description: Sistemas de acondicionamiento
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: equipos_y_suministros_de_laboratorio
+  description: Equipos y suministros de laboratorio
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: equipos_medicos_veterinarios_y_suministros
+  description: Equipos médicos, veterinarios y suministros
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: informacion_y_telecomunicaciones
+  description: Información y Telecomunicaciones
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: equipos_de_oficina_y_suministros
+  description: Equipos de oficina y suministros
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: equipo_de_imprenta_y_publicacion
+  description: Equipo de imprenta y publicación
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: equipos_audiovisuales_fotograficos_y_de_cine
+  description: Equipos audiovisuales, fotográficos y de cine
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: equipos_y_suministros_de_defensa_seguridad_y_orden_publico
+  description: Equipos y suministros de defensa, seguridad y orden público
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: equipos_de_limpieza_y_suministros
+  description: Equipos de limpieza y suministros
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: equipo_de_juego_o_de_apostar
+  description: Equipo de Juego o de Apostar
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: maquinaria_equipo_y_suministros_para_industria_de_servicios
+  description: Maquinaria, equipo y suministros para industria de servicios
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: equipos_de_servicios_de_alimentacion_para_instituciones
+  description: Equipos de servicios de alimentación para instituciones
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: equipos_y_suministros_para_deportes_y_recreacion
+  description: Equipos y suministros para deportes y recreación
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: aceites_y_grasas
+  description: Aceites y grasas
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: alimentos
+  description: Alimentos
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: bebidas_no_alcoholicas
+  description: Bebidas no alcohólicas
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: leche_lacteos_y_huevos
+  description: Leche, lácteos y huevos
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: bebidas_alcoholicas
+  description: Bebidas alcohólicas
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: tabaco_y_substitutos
+  description: Tabaco y substitutos
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: productos_farmaceuticos
+  description: Productos farmacéuticos
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: articulos_domesticos
+  description: Artículos domésticos
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: articulos_de_cuidado_personal
+  description: Artículos de cuidado personal
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: equipaje
+  description: Equipaje
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: ropa_calzado_y_articulos_de_costura
+  description: Ropa, calzado y artículos de costura
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: productos_para_relojeria_y_joyeria
+  description: Productos para relojería y joyería
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: publicaciones_impresas_electronicas_y_material_de_referencia
+  description: Publicaciones impresas, electrónicas y material de referencia
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: muebles_mobiliario_y_decoracion
+  description: Muebles, mobiliario y decoración
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: equipo_educativo_y_materiales_didacticos
+  description: Equipo educativo y materiales didácticos
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: instrumentos_musicales_juegos_y_juguetes
+  description: Instrumentos musicales, juegos y juguetes
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_de_contratacion_agricola_pesquera_forestal_y_fauna
+  description: Servicios de contratación agrícola, pesquera, forestal y fauna
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_de_mineria
+  description: Servicios de minería
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_de_construccion
+  description: Servicios de construcción
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_de_produccion_industrial_y_manufactura
+  description: Servicios de Producción Industrial y Manufactura
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: industrias_de_fibras_textiles_y_de_tejidos
+  description: Industrias de fibras, textiles y de tejidos
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: industrias_de_madera_papel_metal_y_minerales
+  description: Industrias de madera, papel, metal y minerales
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: industrias_de_plasticos_y_productos_quimicos
+  description: Industrias de plásticos y productos químicos
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_de_limpieza_descontaminacion_y_tratamiento_de_residuos
+  description: Servicios de limpieza, descontaminación y tratamiento de residuos
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_medioambientales
+  description: Servicios Medioambientales
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_de_transporte
+  description: Servicios de transporte
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_profesionales
+  description: Servicios profesionales
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_de_ingenieria
+  description: Servicios de ingeniería
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_editoriales_y_de_diseno
+  description: Servicios editoriales y de diseño
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_de_informacion
+  description: Servicios de información
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_de_medios_de_telecomunicaciones
+  description: Servicios de medios de telecomunicaciones
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_publicos
+  description: Servicios públicos
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_financieros_y_de_seguros
+  description: Servicios financieros y de seguros
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_de_salud
+  description: Servicios de salud
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_educativos_y_de_formacion
+  description: Servicios educativos y de formación
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_de_entretenimiento
+  description: Servicios de entretenimiento
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_de_viajes_alimentacion_alojamiento_y_entretenimiento
+  description: Servicios de viajes, alimentación, alojamiento y entretenimiento
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_personales_y_domesticos
+  description: Servicios Personales y Domésticos
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_de_defensa_nacional_orden_publico
+  description: Servicios de defensa nacional, orden público
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: servicios_politicos_y_de_asuntos_civicos
+  description: Servicios Políticos y de Asuntos Cívicos
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: organizaciones_y_clubes
+  description: Organizaciones y Clubes
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'
+- id: terrenos_edificios_estructuras_y_vias
+  description: Terrenos, edificios, estructuras y vías
+  status: provisional
+  generated_by: 'example: the category name, standing in for a pack''s own excerpts'

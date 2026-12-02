@@ -1,0 +1,10 @@
+{"invoice_id":"DEMO-001","line_no":1,"description":"Arroz selecto saco 125 lb","line_value":"1200.00","currency":"XTS"}
+{"invoice_id":"DEMO-001","line_no":2,"description":"ARROZ  SELECTO SACO 125 LB","line_value":"1450.00","currency":"XTS"}
+{"invoice_id":"DEMO-002","line_no":1,"description":"Servicio de mantenimiento de aire acondicionado","line_value":"45000.00","currency":"XTS"}
+{"invoice_id":"DEMO-002","line_no":2,"description":"1234567","line_value":"8500.00","currency":"XTS"}
+{"invoice_id":"DEMO-003","line_no":1,"description":"Equipo de rayos X portatil para consultorio","line_value":"250000.00","currency":"XTS","seller_activity_code":"8621","transaction_date":"2026-08-14"}
+{"invoice_id":"DEMO-003","line_no":2,"description":"Varios articulos segun anexo","line_value":"320000.00","currency":"XTS"}
+{"invoice_id":"DEMO-004","line_no":1,"description":"Camion de carga liviana modelo 2024","line_value":"2500000.00","currency":"XTS"}
+{"invoice_id":"DEMO-004","line_no":2,"description":"Poliza de seguro de flota vehicular","currency":"XTS"}
+{"invoice_id":"DEMO-005","line_no":1,"description":"Licencia de software de contabilidad anual","line_value":"1500.00","currency":"USD"}
+{"invoice_id":"DEMO-005","line_no":2,"description":"Papel bond 8.5 x 11 resma","line_value":"850.00","currency":"XTS"}

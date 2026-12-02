@@ -1,0 +1,9 @@
+# Invented identifier shapes labelling refuses to send to a hosted model, tried in order
+# before the generic patterns (a VIN, an e-mail address, a bank reference). A real pack
+# replaces them with its own country's identity-number and phone-number formats.
+patterns:
+  - name: national_id
+    match: '\b[a-z]{2}-\d{6}-\d\b|\bnid\b\.?\s*(?:no\.?\s*|#\s*)?\d{9}\b'
+    ignore_case: true
+  - name: phone
+    match: '(?<![\w-])\(?0\d{2}\)?[\s.-]?\d{3}[\s.-]\d{4}(?!\d)'

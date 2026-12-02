@@ -1,0 +1,5 @@
+/Users/[A-Za-z]
+/home/[a-z]
+corpus-data
+917213797045
+@@[A-Z_]+@@

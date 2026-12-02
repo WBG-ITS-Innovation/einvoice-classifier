@@ -1,0 +1,323 @@
+version: v1
+categories:
+- id: animales_vivos
+  source_code: 1
+  name: Animales vivos
+  description: Animales vivos
+- id: suministros_para_animales_y_plantas
+  source_code: 2
+  name: Suministros para animales y plantas
+  description: Suministros para animales y plantas
+- id: desechos_y_chatarra
+  source_code: 3
+  name: Desechos y chatarra
+  description: Desechos y chatarra
+- id: material_mineral
+  source_code: 4
+  name: Material mineral
+  description: Material mineral
+- id: material_textil
+  source_code: 5
+  name: Material textil
+  description: Material textil
+- id: material_vegetal_industrial
+  source_code: 6
+  name: Material vegetal industrial
+  description: Material vegetal industrial
+- id: material_quimico
+  source_code: 7
+  name: Material químico
+  description: Material químico
+- id: materiales_de_resina_caucho_y_elastomeros
+  source_code: 8
+  name: Materiales de resina, caucho y elastómeros
+  description: Materiales de resina, caucho y elastómeros
+- id: materiales_y_productos_de_papel
+  source_code: 9
+  name: Materiales y productos de papel
+  description: Materiales y productos de papel
+- id: combustibles_y_aditivos
+  source_code: 10
+  name: Combustibles y aditivos
+  description: Combustibles y aditivos
+- id: lubricantes_aceites_grasas_y_anticorrosivos
+  source_code: 11
+  name: Lubricantes, aceites, grasas y anticorrosivos
+  description: Lubricantes, aceites, grasas y anticorrosivos
+- id: maquinaria_y_equipos_de_mineria_petroleo_y_gas
+  source_code: 12
+  name: Maquinaria y equipos de minería, petróleo y gas
+  description: Maquinaria y equipos de minería, petróleo y gas
+- id: maquinaria_y_equipo_para_agricultura
+  source_code: 13
+  name: Maquinaria y equipo para agricultura
+  description: Maquinaria y equipo para agricultura
+- id: maquinaria_y_equipo_pesado_de_construccion
+  source_code: 14
+  name: Maquinaria y equipo pesado de construcción
+  description: Maquinaria y equipo pesado de construcción
+- id: maquinaria_para_manufactura_y_procesamiento_industrial
+  source_code: 15
+  name: Maquinaria para manufactura y procesamiento industrial
+  description: Maquinaria para manufactura y procesamiento industrial
+- id: maquinaria_accesorios_y_suministros_para_manejo_y_almacenamiento_de_materiales
+  source_code: 16
+  name: Maquinaria, accesorios y suministros para manejo y almacenamiento de materiales
+  description: Maquinaria, accesorios y suministros para manejo y almacenamiento de
+    materiales
+- id: vehiculos_y_accesorios
+  source_code: 17
+  name: Vehículos y accesorios
+  description: Vehículos y accesorios
+- id: alambres_cables_y_arneses_electricos
+  source_code: 18
+  name: Alambres, cables y arneses eléctricos
+  description: Alambres, cables y arneses eléctricos
+- id: maquinaria_para_generacion_y_distribucion_de_energia
+  source_code: 19
+  name: Maquinaria para generación y distribución de energía
+  description: Maquinaria para generación y distribución de energía
+- id: herramientas_y_maquinaria_general
+  source_code: 20
+  name: Herramientas y maquinaria general
+  description: Herramientas y maquinaria general
+- id: suministros_de_construccion_y_obras_civiles
+  source_code: 21
+  name: Suministros de construcción y obras civiles
+  description: Suministros de construcción y obras civiles
+- id: ferreteria_industrial_y_componentes_de_fijacion
+  source_code: 22
+  name: Ferretería industrial y componentes de fijación
+  description: Ferretería industrial y componentes de fijación
+- id: suministros_de_manufactura
+  source_code: 23
+  name: Suministros de manufactura
+  description: Suministros de manufactura
+- id: suministros_electronicos
+  source_code: 24
+  name: Suministros electrónicos
+  description: Suministros electrónicos
+- id: suministros_electricos
+  source_code: 25
+  name: Suministros eléctricos
+  description: Suministros eléctricos
+- id: sistemas_de_acondicionamiento
+  source_code: 26
+  name: Sistemas de acondicionamiento
+  description: Sistemas de acondicionamiento
+- id: equipos_y_suministros_de_laboratorio
+  source_code: 27
+  name: Equipos y suministros de laboratorio
+  description: Equipos y suministros de laboratorio
+- id: equipos_medicos_veterinarios_y_suministros
+  source_code: 28
+  name: Equipos médicos, veterinarios y suministros
+  description: Equipos médicos, veterinarios y suministros
+- id: informacion_y_telecomunicaciones
+  source_code: 29
+  name: Información y Telecomunicaciones
+  description: Información y Telecomunicaciones
+- id: equipos_de_oficina_y_suministros
+  source_code: 30
+  name: Equipos de oficina y suministros
+  description: Equipos de oficina y suministros
+- id: equipo_de_imprenta_y_publicacion
+  source_code: 31
+  name: Equipo de imprenta y publicación
+  description: Equipo de imprenta y publicación
+- id: equipos_audiovisuales_fotograficos_y_de_cine
+  source_code: 32
+  name: Equipos audiovisuales, fotográficos y de cine
+  description: Equipos audiovisuales, fotográficos y de cine
+- id: equipos_y_suministros_de_defensa_seguridad_y_orden_publico
+  source_code: 33
+  name: Equipos y suministros de defensa, seguridad y orden público
+  description: Equipos y suministros de defensa, seguridad y orden público
+- id: equipos_de_limpieza_y_suministros
+  source_code: 34
+  name: Equipos de limpieza y suministros
+  description: Equipos de limpieza y suministros
+- id: equipo_de_juego_o_de_apostar
+  source_code: 35
+  name: Equipo de Juego o de Apostar
+  description: Equipo de Juego o de Apostar
+- id: maquinaria_equipo_y_suministros_para_industria_de_servicios
+  source_code: 36
+  name: Maquinaria, equipo y suministros para industria de servicios
+  description: Maquinaria, equipo y suministros para industria de servicios
+- id: equipos_de_servicios_de_alimentacion_para_instituciones
+  source_code: 37
+  name: Equipos de servicios de alimentación para instituciones
+  description: Equipos de servicios de alimentación para instituciones
+- id: equipos_y_suministros_para_deportes_y_recreacion
+  source_code: 38
+  name: Equipos y suministros para deportes y recreación
+  description: Equipos y suministros para deportes y recreación
+- id: aceites_y_grasas
+  source_code: 39
+  name: Aceites y grasas
+  description: Aceites y grasas
+- id: alimentos
+  source_code: 40
+  name: Alimentos
+  description: Alimentos
+- id: bebidas_no_alcoholicas
+  source_code: 41
+  name: Bebidas no alcohólicas
+  description: Bebidas no alcohólicas
+- id: leche_lacteos_y_huevos
+  source_code: 42
+  name: Leche, lácteos y huevos
+  description: Leche, lácteos y huevos
+- id: bebidas_alcoholicas
+  source_code: 43
+  name: Bebidas alcohólicas
+  description: Bebidas alcohólicas
+- id: tabaco_y_substitutos
+  source_code: 44
+  name: Tabaco y substitutos
+  description: Tabaco y substitutos
+- id: productos_farmaceuticos
+  source_code: 45
+  name: Productos farmacéuticos
+  description: Productos farmacéuticos
+- id: articulos_domesticos
+  source_code: 46
+  name: Artículos domésticos
+  description: Artículos domésticos
+- id: articulos_de_cuidado_personal
+  source_code: 47
+  name: Artículos de cuidado personal
+  description: Artículos de cuidado personal
+- id: equipaje
+  source_code: 48
+  name: Equipaje
+  description: Equipaje
+- id: ropa_calzado_y_articulos_de_costura
+  source_code: 49
+  name: Ropa, calzado y artículos de costura
+  description: Ropa, calzado y artículos de costura
+- id: productos_para_relojeria_y_joyeria
+  source_code: 50
+  name: Productos para relojería y joyería
+  description: Productos para relojería y joyería
+- id: publicaciones_impresas_electronicas_y_material_de_referencia
+  source_code: 51
+  name: Publicaciones impresas, electrónicas y material de referencia
+  description: Publicaciones impresas, electrónicas y material de referencia
+- id: muebles_mobiliario_y_decoracion
+  source_code: 52
+  name: Muebles, mobiliario y decoración
+  description: Muebles, mobiliario y decoración
+- id: equipo_educativo_y_materiales_didacticos
+  source_code: 53
+  name: Equipo educativo y materiales didácticos
+  description: Equipo educativo y materiales didácticos
+- id: instrumentos_musicales_juegos_y_juguetes
+  source_code: 54
+  name: Instrumentos musicales, juegos y juguetes
+  description: Instrumentos musicales, juegos y juguetes
+- id: servicios_de_contratacion_agricola_pesquera_forestal_y_fauna
+  source_code: 55
+  name: Servicios de contratación agrícola, pesquera, forestal y fauna
+  description: Servicios de contratación agrícola, pesquera, forestal y fauna
+- id: servicios_de_mineria
+  source_code: 56
+  name: Servicios de minería
+  description: Servicios de minería
+- id: servicios_de_construccion
+  source_code: 57
+  name: Servicios de construcción
+  description: Servicios de construcción
+- id: servicios_de_produccion_industrial_y_manufactura
+  source_code: 58
+  name: Servicios de Producción Industrial y Manufactura
+  description: Servicios de Producción Industrial y Manufactura
+- id: industrias_de_fibras_textiles_y_de_tejidos
+  source_code: 59
+  name: Industrias de fibras, textiles y de tejidos
+  description: Industrias de fibras, textiles y de tejidos
+- id: industrias_de_madera_papel_metal_y_minerales
+  source_code: 60
+  name: Industrias de madera, papel, metal y minerales
+  description: Industrias de madera, papel, metal y minerales
+- id: industrias_de_plasticos_y_productos_quimicos
+  source_code: 61
+  name: Industrias de plásticos y productos químicos
+  description: Industrias de plásticos y productos químicos
+- id: servicios_de_limpieza_descontaminacion_y_tratamiento_de_residuos
+  source_code: 62
+  name: Servicios de limpieza, descontaminación y tratamiento de residuos
+  description: Servicios de limpieza, descontaminación y tratamiento de residuos
+- id: servicios_medioambientales
+  source_code: 63
+  name: Servicios Medioambientales
+  description: Servicios Medioambientales
+- id: servicios_de_transporte
+  source_code: 64
+  name: Servicios de transporte
+  description: Servicios de transporte
+- id: servicios_profesionales
+  source_code: 65
+  name: Servicios profesionales
+  description: Servicios profesionales
+- id: servicios_de_ingenieria
+  source_code: 66
+  name: Servicios de ingeniería
+  description: Servicios de ingeniería
+- id: servicios_editoriales_y_de_diseno
+  source_code: 67
+  name: Servicios editoriales y de diseño
+  description: Servicios editoriales y de diseño
+- id: servicios_de_informacion
+  source_code: 68
+  name: Servicios de información
+  description: Servicios de información
+- id: servicios_de_medios_de_telecomunicaciones
+  source_code: 69
+  name: Servicios de medios de telecomunicaciones
+  description: Servicios de medios de telecomunicaciones
+- id: servicios_publicos
+  source_code: 70
+  name: Servicios públicos
+  description: Servicios públicos
+- id: servicios_financieros_y_de_seguros
+  source_code: 71
+  name: Servicios financieros y de seguros
+  description: Servicios financieros y de seguros
+- id: servicios_de_salud
+  source_code: 72
+  name: Servicios de salud
+  description: Servicios de salud
+- id: servicios_educativos_y_de_formacion
+  source_code: 73
+  name: Servicios educativos y de formación
+  description: Servicios educativos y de formación
+- id: servicios_de_entretenimiento
+  source_code: 74
+  name: Servicios de entretenimiento
+  description: Servicios de entretenimiento
+- id: servicios_de_viajes_alimentacion_alojamiento_y_entretenimiento
+  source_code: 75
+  name: Servicios de viajes, alimentación, alojamiento y entretenimiento
+  description: Servicios de viajes, alimentación, alojamiento y entretenimiento
+- id: servicios_personales_y_domesticos
+  source_code: 76
+  name: Servicios Personales y Domésticos
+  description: Servicios Personales y Domésticos
+- id: servicios_de_defensa_nacional_orden_publico
+  source_code: 77
+  name: Servicios de defensa nacional, orden público
+  description: Servicios de defensa nacional, orden público
+- id: servicios_politicos_y_de_asuntos_civicos
+  source_code: 78
+  name: Servicios Políticos y de Asuntos Cívicos
+  description: Servicios Políticos y de Asuntos Cívicos
+- id: organizaciones_y_clubes
+  source_code: 79
+  name: Organizaciones y Clubes
+  description: Organizaciones y Clubes
+- id: terrenos_edificios_estructuras_y_vias
+  source_code: 80
+  name: Terrenos, edificios, estructuras y vías
+  description: Terrenos, edificios, estructuras y vías
