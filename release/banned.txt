@@ -1,0 +1,3 @@
+/Users/[A-Za-z]
+/home/[a-z]
+@@[A-Z_]+@@

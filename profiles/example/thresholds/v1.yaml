@@ -1,0 +1,43 @@
+version: v1
+currency: XTS
+unknown_value_band: standard
+description: >
+  Illustrative starting policy, in XTS, the ISO 4217 code reserved for testing.
+  Uncalibrated: a tax authority replaces the bands, the currency and every tau
+  with ones read off its own value distribution and gold set.
+bands:
+  - band_id: low
+    min_value: 0
+    max_value: 5000
+    tau1: 0.55
+    tau2: 0.45
+    tau3: 0.40
+    notes: Trivial lines; a weaker signal is acceptable.
+  - band_id: standard
+    min_value: 5000
+    max_value: 100000
+    tau1: 0.70
+    tau2: 0.60
+    tau3: 0.50
+    notes: >
+      Also the unknown_value_band. A source that carries no line values is a
+      data-quality condition rather than a statement about stakes, and pinning
+      it to the top band escalated every such item regardless of the model.
+      Run with --strict-unknown-value where a missing value should cost
+      escalation instead.
+  - band_id: high
+    min_value: 100000
+    max_value: 1000000
+    tau1: 0.85
+    tau2: 0.75
+    tau3: 0.65
+  - band_id: critical
+    min_value: 1000000
+    max_value: null
+    tau1: 0.90
+    tau2: 0.82
+    tau3: 0.75
+    notes: >
+      Also what --strict-unknown-value selects, being the highest-value band
+      this policy defines: a run that would rather a missing value cost
+      escalation than acceptance is held here.

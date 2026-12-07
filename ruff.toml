@@ -1,0 +1,38 @@
+target-version = "py313"
+line-length = 100
+extend-exclude = [
+    "*.ipynb",
+]
+
+[lint]
+select = [
+    "E4", "E7", "E9", "F", "B", "I", "UP", "SIM", "C4", "RUF", "S", "C90",
+    "PLR0911", "PLR0912", "PLR0915", "PLR0917", "BLE", "DTZ", "PIE", "PERF",
+]
+ignore = [
+    # `l` and `I` are the conventional names in the code that uses them.
+    "E741",
+    # zip(strict=True) raises where the lengths differ by design; adding it is a behaviour change.
+    "B905",
+]
+
+[lint.mccabe]
+max-complexity = 10
+
+[lint.per-file-ignores]
+# F811/E402: fixtures shadow imports and imports follow a skip guard.
+# S101: assert is how a test checks.
+# S105/S106: tests pass invented passwords and tokenizer special tokens.
+# S108: tests name fixed /tmp paths they never write, or assert the image's own path.
+# S603/S607: tests run the image and git by name, with fixed arguments.
+# PLR0917: fixture helpers take a row's fields in order, the way the table they build reads.
+"**/tests/**" = ["F811", "E402", "S101", "S105", "S106", "S108", "S603", "S607", "PLR0917"]
+# S101: the conformance suite is a test suite imported by each adapter's tests.
+"einvoice/conformance/**" = ["S101"]
+# S311: seeded draws for sampling and splits, and backoff jitter; none of them is security-relevant.
+"einvoice/corpus.py" = ["S311"]
+"einvoice/splits.py" = ["S311"]
+"labeling/**" = ["S311"]
+"training/**" = ["S311"]
+"preprocessor/canonical_measure.py" = ["S311"]
+"experiments/**" = ["S311"]

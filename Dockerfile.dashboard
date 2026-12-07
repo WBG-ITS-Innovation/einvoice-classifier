@@ -1,0 +1,31 @@
+FROM python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+
+ENV PYTHONPATH=/app \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY dashboard/requirements.txt ./dashboard/requirements.txt
+RUN pip install --no-cache-dir -r dashboard/requirements.txt \
+    && pip uninstall -y pip
+
+COPY einvoice/ ./einvoice/
+COPY taxonomy/ ./taxonomy/
+COPY thresholds/ ./thresholds/
+COPY profiles/ ./profiles/
+COPY preprocessor/ ./preprocessor/
+COPY dashboard/ ./dashboard/
+
+RUN useradd --create-home --uid 10001 einvoice
+USER einvoice
+
+EXPOSE 8501
+
+ENTRYPOINT ["streamlit", "run", "dashboard/app.py", \
+            "--server.address=0.0.0.0", "--server.port=8501", \
+            "--server.headless=true", "--browser.gatherUsageStats=false"]

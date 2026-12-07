@@ -1,0 +1,25 @@
+# Invented intake rules showing the shapes a pack can label before the cache:
+# each pattern is tried with `re.search` on the raw description lower-cased,
+# accent-stripped and stripped, and the first match wins. A real pack replaces
+# these with the templates its own invoices repeat.
+version: v1
+taxonomy_version: v1
+patterns:
+  - name: bank-service-charge
+    match: '^cargo\s+por\s+servicio\b'
+    category: servicios_financieros_y_de_seguros
+  - name: card-commission
+    match: '^comision\s+(por\s+)?tarjeta\b'
+    category: servicios_financieros_y_de_seguros
+  - name: per-diem
+    match: '^viaticos?\b'
+    category: servicios_de_viajes_alimentacion_alojamiento_y_entretenimiento
+  - name: toll
+    match: '^(pago\s+de\s+)?peajes?\b'
+    category: servicios_de_transporte
+  - name: petty-cash
+    match: '^(reembolso|reposicion)\s+de\s+caja\s+chica\b'
+    out_of_scope: not_goods_or_services
+  - name: see-attachment
+    match: '^segun\s+(anexo|factura)$'
+    out_of_scope: insufficient_information

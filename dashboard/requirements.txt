@@ -1,0 +1,14 @@
+# The dashboard image's dependencies. Separate from requirements-runtime.txt
+# because the runtime image is what a fifteen-minute cron pulls: streamlit and
+# pandas would double its size for code no job runs.
+#
+# pyyaml is not here for this package's own imports. The page reads through
+# PostgresMetricsStore, and importing a submodule of einvoice.adapters.postgres
+# runs that package's __init__, which reaches taxonomy and thresholds, both of
+# which load YAML.
+streamlit>=1.51
+psycopg[binary]>=3.2
+psycopg-pool>=3.2
+pandas>=2.2
+altair>=5.0
+pyyaml>=6.0

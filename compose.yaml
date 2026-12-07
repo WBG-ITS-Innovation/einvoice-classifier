@@ -1,0 +1,144 @@
+name: einvoice
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-einvoice}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-einvoice}
+    command:
+      - postgres
+      - -c
+      - shared_buffers=${EINVOICE_PG_SHARED_BUFFERS:-2GB}
+      - -c
+      - effective_cache_size=${EINVOICE_PG_EFFECTIVE_CACHE_SIZE:-6GB}
+      - -c
+      - work_mem=${EINVOICE_PG_WORK_MEM:-32MB}
+      - -c
+      - maintenance_work_mem=${EINVOICE_PG_MAINTENANCE_WORK_MEM:-512MB}
+      - -c
+      - max_wal_size=${EINVOICE_PG_MAX_WAL_SIZE:-8GB}
+      - -c
+      - min_wal_size=${EINVOICE_PG_MIN_WAL_SIZE:-1GB}
+      - -c
+      - checkpoint_timeout=${EINVOICE_PG_CHECKPOINT_TIMEOUT:-15min}
+      - -c
+      - checkpoint_completion_target=${EINVOICE_PG_CHECKPOINT_COMPLETION_TARGET:-0.9}
+      - -c
+      - wal_compression=${EINVOICE_PG_WAL_COMPRESSION:-lz4}
+      - -c
+      - random_page_cost=${EINVOICE_PG_RANDOM_PAGE_COST:-1.1}
+      - -c
+      - max_worker_processes=${EINVOICE_PG_MAX_WORKER_PROCESSES:-8}
+      - -c
+      - max_parallel_workers=${EINVOICE_PG_MAX_PARALLEL_WORKERS:-8}
+      - -c
+      - max_parallel_workers_per_gather=${EINVOICE_PG_MAX_PARALLEL_WORKERS_PER_GATHER:-4}
+      - -c
+      - max_parallel_maintenance_workers=${EINVOICE_PG_MAX_PARALLEL_MAINTENANCE_WORKERS:-4}
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+      - -c
+      - track_io_timing=on
+    shm_size: 1g
+    volumes:
+      - einvoice_pgdata:/var/lib/postgresql/data
+      - ./deploy/postgres/initdb:/docker-entrypoint-initdb.d:ro
+    networks:
+      - einvoice_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-einvoice} -d ${POSTGRES_DB:-einvoice}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      args:
+        IMAGE_TAG: ${EINVOICE_IMAGE_TAG:-einvoice:dev}
+    image: ${EINVOICE_IMAGE_TAG:-einvoice:dev}
+    env_file: .env
+    command: ["worker"]
+    networks:
+      - einvoice_net
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./models:/models:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    cpus: ${EINVOICE_WORKER_CPUS:-0}
+    mem_limit: ${EINVOICE_WORKER_MEMORY:-0}
+    stop_grace_period: 120s
+    healthcheck:
+      test: ["CMD-SHELL", "find /tmp/einvoice-worker-heartbeat -mmin -10 | grep -q ."]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 180s
+
+  einvoice:
+    image: ${EINVOICE_IMAGE_TAG:-einvoice:dev}
+    env_file: .env
+    networks:
+      - einvoice_net
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./models:/models:ro
+      - ./${EINVOICE_FIXTURES_DIR:-profiles/example/fixtures}:/app/fixtures:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    profiles:
+      - ops
+
+  demo-loader:
+    image: ${EINVOICE_IMAGE_TAG:-einvoice:dev}
+    env_file: .env
+    environment:
+      PYTHONPATH: /app
+    entrypoint: ["python", "/demo/load_landing.py"]
+    networks:
+      - einvoice_net
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./deploy/demo:/demo:ro
+      - ./${EINVOICE_FIXTURES_DIR:-profiles/example/fixtures}:/app/fixtures:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    profiles:
+      - demo
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    image: ${EINVOICE_DASHBOARD_TAG:-einvoice-dashboard:dev}
+    env_file: .env
+    networks:
+      - einvoice_net
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    profiles:
+      - dashboard
+
+networks:
+  einvoice_net:
+    name: einvoice_net
+
+volumes:
+  einvoice_pgdata:
+    name: einvoice_pgdata

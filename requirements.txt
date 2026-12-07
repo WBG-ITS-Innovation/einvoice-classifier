@@ -1,0 +1,18 @@
+-r requirements-runtime.txt
+-r dashboard/requirements.txt
+onnx>=1.22.0
+onnxscript>=0.7.2
+sentence-transformers
+nltk>=3.10.4
+pandas
+pyarrow
+ipykernel
+torch
+transformers>=5.16.1
+truststore
+pytest
+accelerate>=1.16.0
+matplotlib
+seaborn
+boto3[crt]
+requests

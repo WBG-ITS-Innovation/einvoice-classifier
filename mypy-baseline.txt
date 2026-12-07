@@ -1,0 +1,90 @@
+einvoice/adapters/postgres/connection.py: [arg-type] Argument 1 has incompatible type "**dict[str, str | int | None]"; expected "AdaptContext | None"
+einvoice/adapters/postgres/connection.py: [arg-type] Argument 1 has incompatible type "**dict[str, str | int | None]"; expected "RowFactory[tuple[Any, ...]] | None"
+einvoice/adapters/postgres/connection.py: [arg-type] Argument 1 has incompatible type "**dict[str, str | int | None]"; expected "bool"
+einvoice/adapters/postgres/connection.py: [arg-type] Argument 1 has incompatible type "**dict[str, str | int | None]"; expected "int | None"
+einvoice/adapters/postgres/connection.py: [arg-type] Argument 1 has incompatible type "**dict[str, str | int | None]"; expected "str"
+einvoice/adapters/postgres/connection.py: [arg-type] Argument 1 has incompatible type "**dict[str, str | int | None]"; expected "type[Cursor[tuple[Any, ...]]] | None"
+einvoice/adapters/postgres/notify.py: [arg-type] Argument 1 has incompatible type "**dict[str, str | int | None]"; expected "AdaptContext | None"
+einvoice/adapters/postgres/notify.py: [arg-type] Argument 1 has incompatible type "**dict[str, str | int | None]"; expected "RowFactory[tuple[Any, ...]] | None"
+einvoice/adapters/postgres/notify.py: [arg-type] Argument 1 has incompatible type "**dict[str, str | int | None]"; expected "int | None"
+einvoice/adapters/postgres/notify.py: [arg-type] Argument 1 has incompatible type "**dict[str, str | int | None]"; expected "str"
+einvoice/adapters/postgres/notify.py: [arg-type] Argument 1 has incompatible type "**dict[str, str | int | None]"; expected "type[Cursor[tuple[Any, ...]]] | None"
+einvoice/adapters/postgres/notify.py: [union-attr] Item "None" of "Connection[tuple[Any, ...]] | None" has no attribute "notifies"
+einvoice/adapters/postgres/notify.py: [union-attr] Item "None" of "Connection[tuple[Any, ...]] | None" has no attribute "notifies"
+einvoice/adapters/postgres/output.py: [union-attr] Item "None" of "Review | None" has no attribute "out_of_scope_reason"
+einvoice/calibration.py: [var-annotated] Need type annotation for "x" (hint: "x: list[<type>] = ...")
+einvoice/cascade.py: [arg-type] Argument "category" to "CachedResult" has incompatible type "str | None"; expected "str"
+einvoice/cascade.py: [arg-type] Argument "confidence" to "CachedResult" has incompatible type "float | None"; expected "float"
+einvoice/cascade.py: [arg-type] Argument "source_tier" to "CachedResult" has incompatible type "str | None"; expected "str"
+einvoice/cascade.py: [return-value] Incompatible return value type (got "list[ClassificationResult | None]", expected "list[ClassificationResult]")
+einvoice/drift.py: [arg-type] Argument 1 to "DriftSettings" has incompatible type "**dict[str, float | int]"; expected "int"
+einvoice/drift.py: [arg-type] Argument 1 to "float" has incompatible type "str | None"; expected "str | Buffer | SupportsFloat | SupportsIndex"
+einvoice/drift.py: [arg-type] Argument 1 to "int" has incompatible type "str | None"; expected "str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc"
+einvoice/drift.py: [assignment] Incompatible types in assignment (expression has type "float", variable has type "int")
+einvoice/drift.py: [operator] Unsupported left operand type for - ("None")
+einvoice/drift.py: [operator] Unsupported operand types for - ("None" and "float")
+einvoice/drift.py: [operator] Unsupported operand types for - ("float" and "None")
+einvoice/evaluation.py: [arg-type] Argument 1 to "reliability_bins" has incompatible type "ndarray[tuple[int], dtype[Any]]"; expected "Sequence[float]"
+einvoice/llm/foundry.py: [arg-type] Argument 1 to "worst_case_seconds" has incompatible type "float | None"; expected "float"
+einvoice/llm/prompt.py: [arg-type] Argument 1 to "get" of "dict" has incompatible type "int | None"; expected "int"
+einvoice/llm/prompt.py: [index] Invalid index type "int | None" for "dict[int, str]"; expected type "int"
+einvoice/llm/tier.py: [arg-type] Argument 2 to "Prediction" has incompatible type "float | None"; expected "float"
+einvoice/retention.py: [arg-type] Argument 1 to "int" has incompatible type "str | None"; expected "str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc"
+einvoice/sheets.py: [misc] The return type of a generator function should be "Generator" or one of its supertypes
+einvoice/splits.py: [arg-type] Argument "unit" to "_split" has incompatible type "Callable[[LabeledExample], tuple[str, str | None]]"; expected "Callable[[LabeledExample], tuple[str, str]]"
+einvoice/splits.py: [arg-type] Argument 1 to "setdefault" of "MutableMapping" has incompatible type "str | None"; expected "str"
+einvoice/splits.py: [index] Invalid index type "str | None" for "dict[str, str]"; expected type "str"
+einvoice/splits.py: [return-value] Incompatible return value type (got "tuple[str, str | None]", expected "tuple[str, str]")
+einvoice/tests/test_bundles.py: [var-annotated] Need type annotation for "imported" (hint: "imported: set[<type>] = ...")
+einvoice/tests/test_worker.py: [arg-type] Argument 1 to "float" has incompatible type "str | None"; expected "str | Buffer | SupportsFloat | SupportsIndex"
+einvoice/tier2.py: [arg-type] Argument 3 to "interp" has incompatible type "ndarray[Any, Any] | None"; expected "_SupportsArray[dtype[numpy.bool[builtins.bool] | integer[Any] | floating[Any]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | integer[Any] | floating[Any]]]] | float | _NestedSequence[float]"
+einvoice/tier3.py: [arg-type] Argument 3 to "interp" has incompatible type "ndarray[Any, Any] | None"; expected "_SupportsArray[dtype[numpy.bool[builtins.bool] | integer[Any] | floating[Any]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | integer[Any] | floating[Any]]]] | float | _NestedSequence[float]"
+einvoice/tier_evaluate.py: [call-overload] No overload variant of "__getitem__" of "Sequence" matches argument type "signedinteger[_32Bit | _64Bit]"
+einvoice/tiers.py: [return-value] Incompatible return value type (got "list[ClassificationResult | None]", expected "list[ClassificationResult]")
+labeling/aws_bedrock.py: [assignment] Incompatible types in assignment (expression has type "dict[Any, Any]", target has type "Sequence[Collection[str]]")
+labeling/aws_bedrock.py: [assignment] Incompatible types in assignment (expression has type "dict[str, int]", target has type "Sequence[Collection[str]]")
+labeling/aws_bedrock.py: [dict-item] Dict entry 0 has incompatible type "str": "dict[str, str]"; expected "str": "str"
+labeling/batch_collect.py: [assignment] Incompatible types in assignment (expression has type "int", target has type "dict[Any, Any]")
+labeling/batch_collect.py: [attr-defined] "object" has no attribute "label_batch"
+labeling/cluster.py: [operator] Unsupported operand types for @ ("None" and "Tensor")
+labeling/gold_split.py: [arg-type] Argument "rule" to "RuleCheck" has incompatible type "str | None"; expected "str"
+labeling/guidelines.py: [arg-type] Argument 1 to "get" of "dict" has incompatible type "int | None"; expected "int"
+labeling/guidelines.py: [arg-type] Argument 1 to "get" of "dict" has incompatible type "int | None"; expected "int"
+labeling/guidelines.py: [arg-type] Argument 2 to "_names_by_class_turns" has incompatible type "int | None"; expected "int"
+labeling/guidelines.py: [return-value] Incompatible return value type (got "dict[int | None, Category]", expected "dict[int, object]")
+labeling/io.py: [misc] The return type of a generator function should be "Generator" or one of its supertypes
+labeling/live.py: [assignment] Incompatible types in assignment (expression has type "str | None", target has type "dict[Any, Any]")
+labeling/routing.py: [assignment] Incompatible types in assignment (expression has type "Rule", variable has type "str")
+labeling/routing.py: [attr-defined] "str" has no attribute "category"
+labeling/routing.py: [attr-defined] "str" has no attribute "name"
+labeling/routing.py: [attr-defined] "str" has no attribute "outcome"
+labeling/routing.py: [attr-defined] "str" has no attribute "pattern"
+labeling/routing.py: [attr-defined] "str" has no attribute "reason"
+preprocessor/canonical_measure.py: [arg-type] Argument 1 to "round" has incompatible type "float"; expected "_SupportsRound2[Collection[Any]]"
+preprocessor/canonical_measure.py: [var-annotated] Need type annotation for "fails"
+preprocessor/canonical_measure.py: [var-annotated] Need type annotation for "words"
+preprocessor/canonical_measure.py: [var-annotated] Need type annotation for "words"
+training/operating_points.py: [misc] List comprehension has incompatible type List[tuple[float | None, bool]]; expected List[tuple[float, bool]]
+training/operating_points.py: [operator] Unsupported operand types for <= ("float" and "None")
+training/tier1/bundle.py: [arg-type] Argument 1 to "get" of "dict" has incompatible type "Any | None"; expected "str"
+training/tier1/bundle.py: [attr-defined] "object" has no attribute "analyzer"
+training/tier1/bundle.py: [attr-defined] "object" has no attribute "idf_"
+training/tier1/bundle.py: [attr-defined] "object" has no attribute "vocabulary_"
+training/tier1/evaluate_gold.py: [index] Unsupported target for indexed assignment ("object")
+training/tier1/evaluate_gold.py: [index] Unsupported target for indexed assignment ("object")
+training/tier1/evaluate_gold.py: [operator] Unsupported operand types for + ("None" and "int")
+training/tier1/evaluate_gold.py: [operator] Unsupported operand types for + ("None" and "int")
+training/tier1/evaluate_gold.py: [var-annotated] Need type annotation for "called"
+training/tier1/evaluate_gold.py: [var-annotated] Need type annotation for "hits"
+training/tier1/evaluate_gold.py: [var-annotated] Need type annotation for "support"
+training/tier1/score_corpus.py: [arg-type] Argument 1 to "score_rows" has incompatible type "Tier1BundleClassifier | None"; expected "Tier1BundleClassifier"
+training/tier1/score_corpus.py: [misc] Value expression in dictionary comprehension has incompatible type "None"; expected type "float"
+training/tier2/export.py: [arg-type] Argument "passage_prefix" to "EmbeddingManifest" has incompatible type "str | None"; expected "str"
+training/tier2/export.py: [arg-type] Argument "query_prefix" to "EmbeddingManifest" has incompatible type "str | None"; expected "str"
+training/tier2/export.py: [arg-type] Argument 1 to "int" has incompatible type "int | None"; expected "str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc"
+training/tier2/export.py: [arg-type] Argument 1 to "int" has incompatible type "int | None"; expected "str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc"
+training/tier2/export.py: [assignment] Incompatible types in assignment (expression has type "object", variable has type "int | None")
+training/tier2/export.py: [assignment] Incompatible types in assignment (expression has type "object", variable has type "str | None")
+training/tier2/export.py: [assignment] Incompatible types in assignment (expression has type "object", variable has type "str | None")
+training/tier2/export.py: [assignment] Incompatible types in assignment (expression has type "tuple[Any, Any, Any]", variable has type "tuple[Any, Any]")
+training/tier2/export.py: [operator] Unsupported left operand type for + ("None")
