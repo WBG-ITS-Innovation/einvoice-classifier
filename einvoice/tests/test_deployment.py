@@ -1,8 +1,11 @@
 import ast
+import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -90,14 +93,49 @@ def _import_closure(entry_points) -> tuple[set[str], set[str]]:
     return roots, distributions
 
 
-def _declared_distributions(requirements: Path = ROOT / "requirements-runtime.txt") -> set[str]:
+def _dependency_groups() -> dict[str, list]:
+    with (ROOT / "pyproject.toml").open("rb") as file:
+        return tomllib.load(file)["dependency-groups"]
+
+
+def _declared_distributions(group: str = "runtime") -> set[str]:
     names = set()
-    for raw in requirements.read_text(encoding="utf-8").splitlines():
-        line = raw.split("#", 1)[0].strip()
-        if not line or line.startswith("-"):
+    for entry in _dependency_groups()[group]:
+        if isinstance(entry, dict):
+            names |= _declared_distributions(entry["include-group"])
             continue
-        names.add(re.split(r"[\[<>=!~;\s]", line, maxsplit=1)[0].lower())
+        names.add(re.split(r"[\[<>=!~;\s]", entry, maxsplit=1)[0].lower())
     return names
+
+
+def _locked(group: str) -> dict[str, str]:
+    uv = shutil.which("uv")
+    assert uv, "uv is not on PATH; it is in the dev dependency group"
+    exported = subprocess.run(
+        [
+            uv,
+            "export",
+            "--frozen",
+            "--only-group",
+            group,
+            "--no-emit-project",
+            "--no-header",
+            "--no-hashes",
+            "--no-annotate",
+            "--format",
+            "requirements.txt",
+        ],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+    pins = {}
+    for line in exported.splitlines():
+        match = re.match(r"^([A-Za-z0-9._-]+)(?:\[[^\]]*\])?==([^\s;]+)", line)
+        if match:
+            pins[re.sub(r"[-_.]+", "-", match[1]).lower()] = match[2]
+    return pins
 
 
 def test_the_runtime_requirements_cover_every_import_the_image_ships():
@@ -110,7 +148,7 @@ def test_the_runtime_requirements_cover_every_import_the_image_ships():
             needed.add(DISTRIBUTION.get(name, name))
 
     missing = sorted(n for n in needed if n.lower() not in declared)
-    assert not missing, f"runtime imports not declared in requirements-runtime.txt: {missing}"
+    assert not missing, f"runtime imports not declared in the runtime group: {missing}"
 
 
 def test_the_dependency_check_would_notice_a_training_package():
@@ -123,9 +161,9 @@ def test_the_dependency_check_would_notice_a_training_package():
 
 
 def test_the_runtime_requirements_are_the_only_declaration():
-    text = (ROOT / "requirements.txt").read_text(encoding="utf-8")
+    development = _dependency_groups()["dev"]
 
-    assert "-r requirements-runtime.txt" in text
+    assert {"include-group": "runtime"} in development
     for duplicated in (
         "psycopg",
         "pyyaml",
@@ -135,8 +173,51 @@ def test_the_runtime_requirements_are_the_only_declaration():
         "onnxruntime",
         "tokenizers",
     ):
-        lines = [line for line in text.splitlines() if line.strip().lower().startswith(duplicated)]
-        assert not lines, f"{duplicated} is pinned in both files: {lines}"
+        entries = [
+            entry
+            for entry in development
+            if isinstance(entry, str) and entry.lower().startswith(duplicated)
+        ]
+        assert not entries, f"{duplicated} is declared in both groups: {entries}"
+
+
+def test_the_runtime_lock_carries_no_training_or_dashboard_package():
+    locked = set(_locked("runtime"))
+
+    assert {"scikit-learn", "onnxruntime", "psycopg", "anthropic"} <= locked
+    assert not locked & {"pandas", "torch", "transformers", "streamlit", "matplotlib"}
+
+
+def test_the_lock_holds_the_scikit_learn_every_committed_bundle_was_trained_under():
+    manifests = sorted((ROOT / "models" / "tier1").glob("*/manifest.json"))
+    if not manifests:
+        pytest.skip("no tier-1 bundle is committed")
+    locked = _locked("runtime")["scikit-learn"]
+    trained = {
+        manifest.parent.name: json.loads(manifest.read_text(encoding="utf-8"))["libraries"][
+            "scikit-learn"
+        ]
+        for manifest in manifests
+    }
+
+    assert set(trained.values()) == {locked}, (
+        f"uv.lock pins scikit-learn {locked}, the committed tier-1 bundles were trained "
+        f"under {trained}; see docs/runbooks/tier1-model-bundle.md"
+    )
+
+
+def test_only_torch_is_taken_from_the_pytorch_index():
+    with (ROOT / "uv.lock").open("rb") as file:
+        packages = tomllib.load(file)["package"]
+    from_pytorch = sorted(
+        {
+            package["name"]
+            for package in packages
+            if "download.pytorch.org" in package.get("source", {}).get("registry", "")
+        }
+    )
+
+    assert from_pytorch == ["torch"]
 
 
 def test_the_image_ships_only_the_runtime_packages():
@@ -508,15 +589,14 @@ def test_the_dashboard_is_not_published_to_the_network():
 
 def test_the_dashboard_is_not_in_the_runtime_image():
     dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
-    runtime_requirements = (ROOT / "requirements-runtime.txt").read_text(encoding="utf-8")
 
     assert "dashboard" not in dockerfile
-    assert "streamlit" not in runtime_requirements.lower()
+    assert "streamlit" not in _locked("runtime")
     assert "pandas" not in _declared_distributions()
 
 
 def test_the_dashboard_requirements_cover_every_import_it_ships():
-    declared = _declared_distributions(DASHBOARD / "requirements.txt")
+    declared = _declared_distributions("dashboard")
     _, needed = _import_closure(sorted(DASHBOARD.rglob("*.py")))
 
     assert needed <= declared, f"undeclared: {sorted(needed - declared)}"

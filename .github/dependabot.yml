@@ -1,14 +1,33 @@
 version: 2
 updates:
-  - package-ecosystem: pip
+  - package-ecosystem: uv
     directories:
       - "/"
-      - "/dashboard"
+      - "/tools/sast"
     schedule:
       interval: weekly
       day: monday
-    open-pull-requests-limit: 0
     groups:
+      scikit-learn:
+        applies-to: version-updates
+        patterns: [scikit-learn]
+      model-stack:
+        applies-to: version-updates
+        patterns:
+          - scipy
+          - numpy
+          - joblib
+          - onnxruntime
+          - tokenizers
+          - torch
+          - transformers
+          - sentence-transformers
+          - onnx
+          - onnxscript
+          - accelerate
+      python:
+        applies-to: version-updates
+        patterns: ["*"]
       python-security:
         applies-to: security-updates
         patterns: ["*"]

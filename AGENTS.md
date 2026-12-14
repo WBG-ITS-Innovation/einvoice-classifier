@@ -58,15 +58,14 @@ Only the taxonomy promotion performs its own. The other three are the operator's
 ## Setup
 
 ```bash
-python3 -m venv .venv
+uv sync
 source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
 ```
 
+`uv sync` installs `uv.lock` exactly (`deploy/AGENTS.md`).
 Commands below assume the venv is active, run from the project root.
 
-**Working copy on synced storage:** if your checkout sits on a cloud-synced folder, keep `.venv` outside it: test collection reads hundreds of `site-packages` files, which a sync layer slows or breaks. Confirm a large or synced data file is readable first.
+**Working copy on synced storage:** if your checkout sits on a cloud-synced folder, keep the venv outside it (`UV_PROJECT_ENVIRONMENT`): test collection reads hundreds of `site-packages` files, which a sync layer slows or breaks. Confirm a large or synced data file is readable first.
 
 ## Common commands
 

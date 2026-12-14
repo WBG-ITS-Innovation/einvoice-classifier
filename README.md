@@ -56,13 +56,13 @@ A sample of what it produces, classifying eight synthetic lines with `python -m 
 
 ### Install
 
+The dependencies are locked in `uv.lock`, so this needs [uv](https://docs.astral.sh/uv/).
+
 ```bash
 git clone https://github.com/WBG-ITS-Innovation/einvoice-classifier.git
 cd einvoice-classifier
-python3 -m venv .venv
+uv sync
 source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
 pytest
 ```
 

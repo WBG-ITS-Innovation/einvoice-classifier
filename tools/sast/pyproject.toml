@@ -1,0 +1,13 @@
+# Semgrep, the sast job's scanner, locked on its own. It pins exact, older releases
+# of packages the main project shares (opentelemetry-api, wcmatch, mcp), so one
+# resolution with the main project's groups would hold the runtime to them. It only
+# ever runs alone, from CI, over a read-only checkout.
+
+[project]
+name = "einvoice-sast"
+version = "0"
+requires-python = ">=3.13"
+dependencies = ["semgrep==1.186.0"]
+
+[tool.uv]
+package = false

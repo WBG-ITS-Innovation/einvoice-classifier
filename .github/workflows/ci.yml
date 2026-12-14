@@ -16,7 +16,6 @@ concurrency:
 
 env:
   PYTHON_VERSION: "3.13"
-  PIP_EXTRA_INDEX_URL: https://download.pytorch.org/whl/cpu
   TRIVY_VERSION: v0.76.2
 
 jobs:
@@ -26,21 +25,24 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/ruff-action@278981a28ce3188b1e39527901f38254bf3aac89 # v4.1.0
         with:
+          version-file: uv.lock
           args: check .
       - uses: astral-sh/ruff-action@278981a28ce3188b1e39527901f38254bf3aac89 # v4.1.0
         with:
+          version-file: uv.lock
           args: format --check .
 
   test:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          version-file: uv.lock
           python-version: ${{ env.PYTHON_VERSION }}
-          cache: pip
-          cache-dependency-path: requirements*.txt
-      - run: python -m pip install -r requirements.txt
+          activate-environment: true
+          enable-cache: true
+      - run: uv sync --locked
       - run: python -m pytest -q
 
   postgres:
@@ -59,12 +61,13 @@ jobs:
       EINVOICE_TEST_DSN: postgresql://postgres:ci@localhost:5432/einvoice_test
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          version-file: uv.lock
           python-version: ${{ env.PYTHON_VERSION }}
-          cache: pip
-          cache-dependency-path: requirements*.txt
-      - run: python -m pip install -r requirements.txt
+          activate-environment: true
+          enable-cache: true
+      - run: uv sync --locked
       - run: python -m pytest -q -m postgres
 
   scale:
@@ -85,33 +88,27 @@ jobs:
       EINVOICE_SCALE_ROWS: "2000000"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          version-file: uv.lock
           python-version: ${{ env.PYTHON_VERSION }}
-          cache: pip
-          cache-dependency-path: requirements*.txt
-      - run: python -m pip install -r requirements.txt
+          activate-environment: true
+          enable-cache: true
+      - run: uv sync --locked
       - run: python -m pytest -q -m scale
 
   dependency-audit:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          version-file: uv.lock
           python-version: ${{ env.PYTHON_VERSION }}
-          cache: pip
-          cache-dependency-path: requirements-audit.txt
-      - run: python -m pip install -r requirements-audit.txt
-      - name: Resolve each requirements file the way a fresh install does
-        run: |
-          mkdir -p resolved
-          for file in requirements*.txt dashboard/requirements.txt; do
-            uv pip compile --quiet "$file" \
-              --python-version "$PYTHON_VERSION" --python-platform x86_64-manylinux_2_28 \
-              --output-file "resolved/${file//\//-}"
-          done
-      # Accepted by name, for requirements-sast.txt only. Reviewed 2026-11-20.
+          activate-environment: true
+          enable-cache: true
+      - run: uv sync --locked --only-group audit
+      # Accepted by name, for tools/sast only. Reviewed 2026-11-20.
       # semgrep 1.186.0, the latest release, pins mcp 1.29.0 and opentelemetry-api <1.38 exactly,
       # so no fixed version installs beside it. mcp is imported only by the `semgrep mcp`
       # subcommand, which the sast job never runs; opentelemetry is semgrep's telemetry, which
@@ -121,16 +118,23 @@ jobs:
       # 11.2 that fixes a ReDoS when an attacker names the files matched against a glob; the only
       # names semgrep globs here are this repository's own. Drop it once a Semgrep release allows
       # wcmatch >= 11.2.
-      - name: Audit every resolved set against the advisory databases
+      - name: Audit every dependency group's locked set against the advisory databases
         env:
           SAST_ACCEPTED: >-
             CVE-2026-59951 CVE-2026-116685 CVE-2026-116684 CVE-2026-116686 CVE-2026-115563
             CVE-2026-114603 CVE-2026-126360 CVE-2026-132276
         run: |
+          mkdir -p resolved
+          for group in runtime dashboard dev types audit infra; do
+            uv export --locked --only-group "$group" --no-emit-project --format requirements.txt \
+              --output-file "resolved/$group.txt"
+          done
+          uv export --locked --project tools/sast --no-emit-project --format requirements.txt \
+            --output-file resolved/sast.txt
           for resolved in resolved/*.txt; do
             echo "::group::$resolved"
             ignores=()
-            if [ "$resolved" = resolved/requirements-sast.txt ]; then
+            if [ "$resolved" = resolved/sast.txt ]; then
               for id in $SAST_ACCEPTED; do ignores+=(--ignore-vuln "$id"); done
             fi
             pip-audit --disable-pip --no-deps --progress-spinner off "${ignores[@]}" -r "$resolved"
@@ -143,12 +147,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          version-file: uv.lock
           python-version: ${{ env.PYTHON_VERSION }}
-          cache: pip
-          cache-dependency-path: requirements*.txt
-      - run: python -m pip install -r requirements.txt -r requirements-types.txt
+          activate-environment: true
+          enable-cache: true
+      - run: uv sync --locked --group types
       - name: Check mypy against its baseline, and that every added module is strict
         env:
           BASE_REF: ${{ github.base_ref }}
@@ -163,14 +168,20 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          version-file: uv.lock
           python-version: ${{ env.PYTHON_VERSION }}
-          cache: pip
-          cache-dependency-path: requirements-sast.txt
-      - run: python -m pip install -r requirements-sast.txt
+          enable-cache: true
+      - run: uv sync --locked --project tools/sast
+        env:
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/sast
       - name: Scan with Semgrep's Python and security-audit rules
-        run: semgrep scan --metrics=off --config p/python --config p/security-audit --error .
+        env:
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/sast
+        run: |
+          uv run --no-sync --project tools/sast \
+            semgrep scan --metrics=off --config p/python --config p/security-audit --error .
 
   docker:
     runs-on: ubuntu-24.04
@@ -191,12 +202,13 @@ jobs:
       EINVOICE_TEST_DASHBOARD_IMAGE: einvoice-dashboard:ci
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          version-file: uv.lock
           python-version: ${{ env.PYTHON_VERSION }}
-          cache: pip
-          cache-dependency-path: requirements*.txt
-      - run: python -m pip install -r requirements.txt -r requirements-audit.txt
+          activate-environment: true
+          enable-cache: true
+      - run: uv sync --locked --group audit
       - run: docker build -t einvoice:ci .
       - run: docker build -f Dockerfile.dashboard -t einvoice-dashboard:ci .
       - name: Scan the einvoice image

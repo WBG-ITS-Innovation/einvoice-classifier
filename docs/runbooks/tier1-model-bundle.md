@@ -212,6 +212,19 @@ Bringing the worker onto the new bundle is a model swap, whose order of stopping
 The swap requires `einvoice cache invalidate --source-tier tier1`: the cache is keyed by normalization and normalized description with no record of which model answered, so skipped, the cache keeps serving the previous model's answers as ordinary hits.
 With the LLM tier 3 configured, it also requires `einvoice cache invalidate --source-tier tier3`: every cached LLM answer carries the old tier 1's confidence, and its tau3 was read for that bundle alone ([tier3-model.md](tier3-model.md#an-llm-as-tier-3)).
 
+## Upgrading scikit-learn
+
+`uv.lock` holds scikit-learn at the release the committed bundle's manifest records under `libraries`, and `test_the_lock_holds_the_scikit_learn_every_committed_bundle_was_trained_under` fails any change that moves one without the other.
+A pickle is only guaranteed to load under the release that wrote it, so the upgrade is a retrain: move the lock with `uv lock --upgrade-package scikit-learn`, retrain and rebuild the bundle under it as above, commit the lock and the new bundle together, and run the tier-1 cache invalidation the swap requires.
+Dependabot proposes each release as its own pull request, which stays red until that is done.
+
+What 1.10 changes, measured on 14 December 2026 against 1.9.1:
+
+- `LogisticRegression` deprecates `C` in favour of `alpha` (`alpha = 1/C`), with `C` removed in 1.14, and renders an explicit `C=1.0` in its repr.
+  `build_classifier("lr-ovr")` passes `C=1.0`, so under 1.10 it raises a `FutureWarning`, its manifest's `classifier` string gains `C=1.0`, and `test_the_lr_classifier_renders_as_the_committed_manifest_records_it` fails until the constant and the call move to `alpha`.
+- `LinearSVC` and `CalibratedClassifierCV`, the default bundle's classifier, render as before.
+- The committed `svc-cal` bundle loads under 1.10 with an `InconsistentVersionWarning` per estimator, passes parity, and answers the 2,996 gold rows and 100,000 corpus rows with the same top category and the same confidence, bit for bit.
+
 ## What a future editor would otherwise undo
 
 - **The adapter cleans `ctx.normalized`, never the raw text.** The cache is keyed by the normalized description, so a tier input that is not a function of that key lets two items sharing a cache key receive each other's answers.
