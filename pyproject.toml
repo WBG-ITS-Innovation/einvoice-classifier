@@ -24,7 +24,7 @@ runtime = [
     # for macro F1. The lock holds the release every committed bundle was trained
     # under, since a pickle is only guaranteed to load under the release that
     # wrote it; moving it is a retrain, not a version bump.
-    "scikit-learn>=1.9.1",
+    "scikit-learn>=1.10.0",
     "joblib>=1.5.3",
     "numpy>=2.5.2",
     # The tier-2 embedding model is an exported ONNX graph plus its tokenizer, so
