@@ -9,7 +9,7 @@ import psycopg
 from psycopg.conninfo import conninfo_to_dict
 from psycopg_pool import ConnectionPool, PoolTimeout
 
-from einvoice.config import redact, scrub_secret
+from einvoice.config import redact, redact_secrets
 from einvoice.ports import StoreUnavailable
 
 DSN_ENV_VAR = "EINVOICE_DSN"
@@ -19,6 +19,12 @@ PREFLIGHT_TIMEOUT_SECONDS = 5.0
 DEADLOCK_RETRIES = 3
 
 _CONNECTION_SQLSTATE_CLASSES = ("08", "57P")
+
+
+UNPARSEABLE_DSN = (
+    "the database connection string could not be parsed: check its quoting, and "
+    "percent-encode any space or reserved character in a URL's password"
+)
 
 
 class ConnectionFailed(RuntimeError): ...
@@ -31,14 +37,22 @@ def resolve_dsn(explicit: str | None = None) -> str:
     return dsn
 
 
-def preflight(dsn: str, *, timeout: float = PREFLIGHT_TIMEOUT_SECONDS) -> None:
+def connection_params(dsn: str, *, timeout: float = PREFLIGHT_TIMEOUT_SECONDS) -> dict[str, Any]:
     try:
         params = conninfo_to_dict(dsn)
-        params.setdefault("connect_timeout", int(timeout))
+    except psycopg.Error:
+        raise ConnectionFailed(UNPARSEABLE_DSN) from None
+    params.setdefault("connect_timeout", int(timeout))
+    return params
+
+
+def preflight(dsn: str, *, timeout: float = PREFLIGHT_TIMEOUT_SECONDS) -> None:
+    params = connection_params(dsn, timeout=timeout)
+    try:
         psycopg.connect(**params).close()
     except psycopg.Error as e:
         raise ConnectionFailed(
-            scrub_secret(dsn, f"cannot connect to {redact('EINVOICE_DSN', dsn)}: {e}")
+            redact_secrets(dsn, f"cannot connect to {redact('EINVOICE_DSN', dsn)}: {e}")
         ) from None
 
 

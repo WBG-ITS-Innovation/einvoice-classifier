@@ -3,11 +3,11 @@ from __future__ import annotations
 import math
 import os
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import unquote, urlsplit, urlunsplit
 
 from profiles.pack import DEFAULT_PACK, PACK_ENV_VAR, current_pack
 
@@ -378,7 +378,12 @@ def redact(name: str, value: str) -> str:
     return urlunsplit((parts.scheme, netloc, parts.path, parts.query, parts.fragment))
 
 
-def scrub_secret(dsn: str | None, text: str) -> str:
+PASSWORD_FIELD = re.compile(r"password\s*=\s*(?:'(?:[^'\\]|\\.)*'|[^\s&]+)")
+
+QUOTED = re.compile(r'"([^"]*)"')
+
+
+def redact_secrets(dsn: str | None, text: str) -> str:
     if not dsn or not text:
         return text
     try:
@@ -387,9 +392,33 @@ def scrub_secret(dsn: str | None, text: str) -> str:
         password = None
 
     scrubbed = text.replace(dsn, redact("EINVOICE_DSN", dsn))
-    if password:
-        scrubbed = scrubbed.replace(f":{password}@", ":***@")
-    return re.sub(r"password=\S+", "password=***", scrubbed)
+    for form in {password, unquote(password)} if password else ():
+        scrubbed = scrubbed.replace(f":{form}@", ":***@").replace(f'"{form}"', '"***"')
+    scrubbed = PASSWORD_FIELD.sub("password=***", scrubbed)
+    if _parses(dsn):
+        return scrubbed
+    return QUOTED.sub(_redact_quoted_fragment(dsn), scrubbed)
+
+
+def _redact_quoted_fragment(dsn: str) -> Callable[[re.Match[str]], str]:
+    def redact_fragment(quoted: re.Match[str]) -> str:
+        fragment = quoted[1]
+        if fragment in dsn and any(character.isalnum() for character in fragment):
+            return '"***"'
+        return quoted[0]
+
+    return redact_fragment
+
+
+def _parses(dsn: str) -> bool:
+    import psycopg
+    from psycopg.conninfo import conninfo_to_dict
+
+    try:
+        conninfo_to_dict(dsn)
+    except psycopg.Error:
+        return False
+    return True
 
 
 def _json_safe(value):

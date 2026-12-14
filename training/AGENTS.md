@@ -51,7 +51,7 @@ An out-of-scope line reaches tier 1 in production, so a confident answer on one 
 ## Exporting to ONNX
 
 **`training/tier2/export.py` and `training/tier3/train.py` export with `torch.onnx.export(..., dynamo=True)`, the `torch.export` path, never the TorchScript one PyTorch deprecated.**
-It needs `onnxscript`, which is in `requirements.txt` and not in any image, since no image exports.
+It needs `onnxscript`, which is in the `dev` dependency group and not in any image, since no image exports.
 Both axes of every input are `torch.export.Dim.DYNAMIC` in `dynamic_shapes`; a named `Dim` shared across inputs warns on every export. Each example batch has two rows, since size 1 is the one `torch.export` may specialize.
 The wrapper is put in `eval()` mode, or the exporter warns that dropout may be traced.
 Every export passes `external_data=False`: under `dynamo=True` the default writes each initializer over 256 bytes to a `model.onnx.data` beside the graph, which `tier3_build` does not copy and a tier-2 manifest's digest does not cover, so a built tier-3 model failed to load with "External data path does not exist".

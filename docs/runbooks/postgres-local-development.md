@@ -18,7 +18,7 @@ They only execute when you explicitly start the compose service below and point 
 ## Prerequisites
 
 - Docker and `docker compose` (this repo uses `docker compose`, the plugin form, not the standalone `docker-compose` binary)
-- The Python dependencies in `requirements.txt`, which include `psycopg[binary]` and `psycopg-pool`
+- The Python dependencies installed with `uv sync`, which include `psycopg[binary]` and `psycopg-pool`
 
 See the repository [README](../../README.md) for general environment setup.
 

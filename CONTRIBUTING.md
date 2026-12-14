@@ -32,10 +32,8 @@ If you find what looks like real taxpayer data already in the repository, report
 1. **Fork the repository** and create a branch named for the change, such as `fix/intake-rule-anchor` or `feature/new-country-pack`.
 2. **Set up the environment:**
    ```bash
-   python3 -m venv .venv
+   uv sync --group types
    source .venv/bin/activate
-   python -m pip install -r requirements.txt
-   python -m pip install ruff
    ```
 3. **Read the guide for what you touch.**
    `AGENTS.md` is the codebase guide, and each package carries its own `AGENTS.md` with the rules that bind it.
@@ -50,10 +48,10 @@ If you find what looks like real taxpayer data already in the repository, report
    pytest
    ```
    Keep every module outside the tests at most 600 lines and every function within ruff's complexity limits; `einvoice/tests/test_module_limits.py` fails on a longer module or a complexity `noqa`, so split the code rather than waive the rule.
-   The type check needs `python -m pip install -r requirements-types.txt` once, and fails on a new mypy error, on a fixed one still listed in `mypy-baseline.txt` (remove it), and in CI on an added module missing from the strict section of `mypy.ini`.
+   The type check needs the `types` group (`uv sync --group types`), and fails on a new mypy error, on a fixed one still listed in `mypy-baseline.txt` (remove it), and in CI on an added module missing from the strict section of `mypy.ini`.
    `pytest -m postgres` needs a live database (`EINVOICE_TEST_DSN`; see `docs/runbooks/postgres-local-development.md`), and `pytest -m docker` a built image (`EINVOICE_TEST_IMAGE`).
    CI runs both, so you can leave them to it if your change does not touch the Postgres adapters or the images.
-   CI also audits the Python dependencies with `pip-audit` and scans both images with Trivy, so a change that adds or raises a requirement, or edits a Dockerfile, can fail on a published vulnerability rather than on a test.
+   CI also audits the Python dependencies with `pip-audit` and scans both images with Trivy, so a change that adds or moves a dependency in `pyproject.toml` or `uv.lock`, or edits a Dockerfile, can fail on a published vulnerability rather than on a test.
 6. **Open a pull request against `main`** describing what changed and why, and linking the issue it addresses.
    A pull request is merged as a single squashed commit, so its title should describe the change as a whole.
    Expect review comments, and iterate on the same branch.

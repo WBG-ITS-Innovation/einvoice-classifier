@@ -4,6 +4,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from einvoice import config
+from einvoice.config import redact_secrets
 from einvoice.setup.postgres_sizing import SETTINGS as POSTGRES_SETTINGS
 from einvoice.setup.postgres_sizing import VARIABLES as POSTGRES_VARIABLES
 
@@ -159,59 +160,95 @@ def test_an_absent_dsn_argument_stays_absent_rather_than_becoming_stars():
     assert config.redacted_arguments({"dsn": None}) == {"dsn": None}
 
 
-def test_scrub_secret_blanks_a_password_appearing_in_free_form_text():
+def test_redact_secrets_blanks_a_password_appearing_in_free_form_text():
     dsn = "postgresql://u:s3cret@h:5432/d"
     text = f"could not connect to {dsn}"
 
-    scrubbed = config.scrub_secret(dsn, text)
+    scrubbed = redact_secrets(dsn, text)
 
     assert "s3cret" not in scrubbed
     assert scrubbed == "could not connect to postgresql://u:***@h:5432/d"
 
 
-def test_scrub_secret_leaves_text_with_no_password_unchanged():
-    assert config.scrub_secret("postgresql://h:5432/d", "some message") == "some message"
+def test_redact_secrets_leaves_text_with_no_password_unchanged():
+    assert redact_secrets("postgresql://h:5432/d", "some message") == "some message"
 
 
-def test_scrub_secret_leaves_text_unchanged_when_there_is_no_dsn():
-    assert config.scrub_secret(None, "some message") == "some message"
+def test_redact_secrets_leaves_text_unchanged_when_there_is_no_dsn():
+    assert redact_secrets(None, "some message") == "some message"
 
 
-def test_scrub_secret_leaves_text_unchanged_when_it_is_empty():
-    assert config.scrub_secret("postgresql://u:pw@h:5432/d", "") == ""
+def test_redact_secrets_leaves_text_unchanged_when_it_is_empty():
+    assert redact_secrets("postgresql://u:pw@h:5432/d", "") == ""
 
 
-def test_scrub_secret_does_not_corrupt_a_password_that_is_also_an_ordinary_word():
+def test_redact_secrets_does_not_corrupt_a_password_that_is_also_an_ordinary_word():
     dsn = "postgresql://einvoice:einvoice@localhost:55432/einvoice_test"
     text = (
         "could not resolve module einvoice.adapters.postgres.connection "
         "while connecting to einvoice_test"
     )
 
-    assert config.scrub_secret(dsn, text) == text
+    assert redact_secrets(dsn, text) == text
 
 
-def test_scrub_secret_redacts_a_full_dsn_embedded_in_text():
+def test_redact_secrets_redacts_a_full_dsn_embedded_in_text():
     dsn = "postgresql://einvoice:einvoice@localhost:55432/einvoice_test"
     text = f"could not connect: {dsn}"
 
-    scrubbed = config.scrub_secret(dsn, text)
+    scrubbed = redact_secrets(dsn, text)
 
     assert scrubbed == "could not connect: postgresql://einvoice:***@localhost:55432/einvoice_test"
 
 
-def test_scrub_secret_redacts_a_bare_userinfo_occurrence():
+def test_redact_secrets_redacts_a_bare_userinfo_occurrence():
     dsn = "postgresql://einvoice:einvoice@localhost:55432/einvoice_test"
     text = "invalid userinfo :einvoice@localhost"
 
-    assert config.scrub_secret(dsn, text) == "invalid userinfo :***@localhost"
+    assert redact_secrets(dsn, text) == "invalid userinfo :***@localhost"
 
 
-def test_scrub_secret_redacts_a_password_keyword_field():
+def test_redact_secrets_redacts_a_password_keyword_field():
     dsn = "postgresql://einvoice:einvoice@localhost:55432/einvoice_test"
     text = "password=einvoice dbname=einvoice_test"
 
-    assert config.scrub_secret(dsn, text) == "password=*** dbname=einvoice_test"
+    assert redact_secrets(dsn, text) == "password=*** dbname=einvoice_test"
+
+
+def test_redact_secrets_blanks_a_password_libpq_quotes_back():
+    dsn = "postgresql://u:S3cret Pw@h:5432/d"
+    text = 'unexpected spaces found in "S3cret Pw", use percent-encoded spaces (%20) instead'
+
+    assert redact_secrets(dsn, text) == (
+        'unexpected spaces found in "***", use percent-encoded spaces (%20) instead'
+    )
+
+
+def test_redact_secrets_blanks_a_percent_encoded_password_in_its_decoded_form():
+    dsn = "postgresql://u:p%40ss@h:5432/d"
+
+    assert redact_secrets(dsn, 'refused "p@ss" for :p@ss@h') == 'refused "***" for :***@h'
+
+
+def test_redact_secrets_blanks_a_quoted_password_keyword_field_whole():
+    dsn = "host=h user=u password='two words' dbname=d"
+    text = "options: password='two words' dbname=d"
+
+    assert redact_secrets(dsn, text) == "options: password=*** dbname=d"
+
+
+def test_redact_secrets_blanks_a_fragment_of_an_unparseable_dsn_libpq_quotes_back():
+    dsn = "host=h user=u password=S3cret Pw dbname=d"
+    text = 'missing "=" after "Pw" in connection info string'
+
+    assert redact_secrets(dsn, text) == 'missing "=" after "***" in connection info string'
+
+
+def test_redact_secrets_leaves_quoted_words_alone_when_the_dsn_parses():
+    dsn = "postgresql://einvoice:einvoice@localhost:55432/einvoice_test"
+    text = 'relation "einvoice_test" does not exist'
+
+    assert redact_secrets(dsn, text) == text
 
 
 COMPOSE_ONLY_VARIABLES = frozenset(

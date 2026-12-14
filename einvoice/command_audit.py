@@ -50,13 +50,13 @@ def audited_call[T](
         result = fn()
     except SystemExit as e:
         original_message = exit_message(e)
-        message = None if original_message is None else config.scrub_secret(dsn, original_message)
+        message = None if original_message is None else config.redact_secrets(dsn, original_message)
         finish_quietly(log, handle, exit_status=exit_status(e), error_message=message)
         if message == original_message:
             raise
         raise SystemExit(message) from None
     except BaseException as e:
-        message = config.scrub_secret(dsn, f"{type(e).__name__}: {e}")
+        message = config.redact_secrets(dsn, f"{type(e).__name__}: {e}")
         finish_quietly(log, handle, exit_status=1, error_message=message)
         raise
     finish_quietly(log, handle, exit_status=result if isinstance(result, int) else 0)

@@ -1,0 +1,99 @@
+# Every Python dependency of this repository, one dependency group per install
+# set, resolved together into uv.lock. The lock pins every package to one version
+# with its hashes, so CI, the images and a development machine install exactly
+# what was last reviewed; a newer release arrives as a Dependabot pull request
+# that runs the whole suite. Floors below are the oldest version a change was
+# built against, never what gets installed. deploy/AGENTS.md has the procedure.
+
+[project]
+name = "einvoice-classifier"
+version = "0"
+requires-python = ">=3.13"
+
+[dependency-groups]
+# What the cascade and the CLI import, and nothing else: the einvoice image
+# installs this group alone.
+runtime = [
+    "psycopg[binary]>=3.3.10",
+    "psycopg-pool>=3.2",
+    "pyyaml",
+    # The tier-1 model is a scikit-learn pipeline pickled with joblib: unpickling
+    # needs its classes importable even though no tier-1 module imports it by
+    # name. Two tier-2 modules do import it by name: the index builder, for the
+    # isotonic calibrator fit into an index's manifest, and the index evaluator,
+    # for macro F1. The lock holds the release every committed bundle was trained
+    # under, since a pickle is only guaranteed to load under the release that
+    # wrote it; moving it is a retrain, not a version bump.
+    "scikit-learn>=1.9.1",
+    "joblib>=1.5.3",
+    "numpy>=2.5.2",
+    # The tier-2 embedding model is an exported ONNX graph plus its tokenizer, so
+    # the image needs an inference runtime and a tokenizer and nothing else. torch
+    # is deliberately absent: its Linux wheel defaults to the CUDA build, and
+    # sentence-transformers resolves weights over the network at load time. Both
+    # are costs that land on the deployment rather than on the build.
+    "onnxruntime>=1.29.0",
+    "tokenizers>=0.23.2",
+    # The tier-3 LLM review sheets are written as xlsx workbooks.
+    "openpyxl",
+    # The LLM tier 3 calls Claude on Microsoft Foundry through this SDK's Foundry client.
+    "anthropic>=2.8.0",
+]
+# The einvoice-dashboard image. Separate from runtime because the runtime image is
+# what a fifteen-minute cron pulls: streamlit and pandas would double its size for
+# code no job runs. pyyaml is not here for the page's own imports: importing a
+# submodule of einvoice.adapters.postgres runs that package's __init__, which
+# reaches taxonomy and thresholds, both of which load YAML.
+dashboard = [
+    "streamlit>=1.51",
+    "psycopg[binary]>=3.3.10",
+    "psycopg-pool>=3.2",
+    "pandas>=2.2",
+    "altair>=5.0",
+    "pyyaml>=6.0",
+]
+# Development and CI: both images' sets plus training, notebooks and tests.
+dev = [
+    { include-group = "runtime" },
+    { include-group = "dashboard" },
+    "onnx>=1.22.0",
+    "onnxscript>=0.7.2",
+    "sentence-transformers",
+    "nltk>=3.10.4",
+    "pandas",
+    "pyarrow",
+    "ipykernel",
+    "torch",
+    "transformers>=5.16.1",
+    "truststore",
+    "pytest",
+    # CI's lint job reads the version of ruff to run from uv.lock.
+    "ruff",
+    "accelerate>=1.16.0",
+    "matplotlib",
+    "seaborn",
+    "boto3[crt]",
+    "requests",
+    # Locks and exports the dependency groups; the deployment tests export the
+    # runtime group with it.
+    "uv",
+]
+types = ["mypy==2.4.1"]
+audit = ["pip-audit==2.10.1"]
+# The labelling account's Bedrock stack under labeling/infra/, deployed with the CDK.
+infra = ["aws-cdk-lib>=2.150.0", "constructs>=10.0.0"]
+
+[tool.uv]
+package = false
+default-groups = ["dev"]
+
+# torch's Linux wheel on PyPI is the CUDA build. The CPU build comes from
+# PyTorch's own index, which is explicit so that no other package is ever taken
+# from it: that index also mirrors older copies of urllib3, idna and filelock.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

@@ -5,13 +5,12 @@ Operator procedures live in `docs/runbooks/container-deployment.md`.
 
 ## Deployment artifacts
 
-`Dockerfile` and `requirements-runtime.txt` build the `einvoice` image.
-The runtime dependency set is declared once in `requirements-runtime.txt` and included by `requirements.txt`, so the image and the development environment cannot ask for *different* packages or lower floors.
-They can and do resolve to different versions: the floors are `>=`, the image builds on Python 3.13 while development runs 3.14, and the two were measured carrying onnxruntime 1.30.0 against 1.29.0 and numpy 2.5.3 against 2.5.2.
-This file previously said they "cannot pin differently", which is a stronger claim than the file makes and is wrong.
-Do not reach for an exact pin to close that gap without first reproducing the problem on it: the tier-2 parity failure this note was written beside looked exactly like a version skew and was not one - installing the index's own recorded versions into the image reproduced the failure digit for digit, because the cause was the platform rather than the packages.
+`Dockerfile` and the `runtime` dependency group in `pyproject.toml` build the `einvoice` image.
+The image exports that group from `uv.lock` with the uv binary from a digest-pinned `uv` build stage, mounted only for that step, and installs it with `pip --require-hashes --no-deps`, so the image carries exactly the versions and hashes the lock records and no uv.
+The `dev` group includes `runtime` and `dashboard`, and one lock resolves them all, so the images and the development environment install the same version of every package they share.
+A tier artifact's parity can still differ between the two for a reason the lock cannot remove: the tier-2 parity failure this note was first written beside looked exactly like a version skew and was not one - installing the index's own recorded versions into the image reproduced the failure digit for digit, because the cause was the platform rather than the packages.
 `.dockerignore` keeps `profiles/*/guidelines` out of the image except the two files the LLM tier's prompt reads, each let back in by its own `!` line; `profiles/AGENTS.md` says why and which test holds it, and an `excerpts-invoice-*` file is taxpayer text that must never get one.
-`Dockerfile.dashboard` and `dashboard/requirements.txt` build the second image that ships, `einvoice-dashboard` - `streamlit` and `pandas` are dependencies of the page and of no job, so they stay out of the image the worker runs.
+`Dockerfile.dashboard` and the `dashboard` group build the second image that ships, `einvoice-dashboard` - `streamlit` and `pandas` are dependencies of the page and of no job, so they stay out of the image the worker runs.
 `einvoice` and `einvoice-dashboard` are the two images the design has; there is no third.
 
 **Both images are scanned in CI, and three things in the Dockerfiles exist to keep that scan clean rather than ignored.**
@@ -22,15 +21,28 @@ Each image uninstalls pip once its requirements are installed, since nothing in 
 The same job also runs `pip-audit` over what each image actually installed, read with `importlib.metadata` because pip is gone.
 
 **CI's supply-chain checks run on every pull request and weekly, since an advisory can be published against a tree nobody changed.**
-`dependency-audit` resolves each requirements file the way a fresh install would and runs `pip-audit` over the result; the `docker` job's image scans are above.
-`requirements-audit.txt` pins the audit tools, every `uses:` is pinned to a full commit SHA with its version in a comment, and `.github/dependabot.yml` proposes weekly grouped updates to the actions and the base image.
-**Dependabot opens Python pull requests for security updates only, grouped into one.** Its first run with version updates on opened thirteen, one per package, all editing the same two requirements files, so each merge staled the rest; `open-pull-requests-limit: 0` turns version updates off for pip and leaves security updates, which have their own limit. A floor or a tool pin otherwise moves by hand, measured, the way a tier artifact does.
-A vulnerability that cannot be fixed yet is accepted by name, never by turning a check off: an image finding goes in `.trivyignore`, a Python one as an `--ignore-vuln` on the `pip-audit` call, each with its reason and review date.
+`dependency-audit` exports each dependency group's locked set from `uv.lock`, and `tools/sast`'s from its own lock, and runs `pip-audit` over each; the `docker` job's image scans are above.
+The `audit` group holds the audit tools, every `uses:` is pinned to a full commit SHA with its version in a comment, and `.github/dependabot.yml` proposes weekly grouped updates to the actions and the base image.
+
+**Every Python dependency is locked, so nothing a build installs changes until a reviewed pull request changes `uv.lock`.**
+Floors in `requirements*.txt` once let every CI run and image build install the newest release of everything: the weekly run of 14 December 2026 picked up scikit-learn 1.10.0, whose `LogisticRegression` deprecates `C` and renders it in its repr, and failed the manifest-repr test, while an image rebuilt that day would have unpickled a tier-1 bundle trained on 1.9.1 under 1.10.
+`pyproject.toml` declares the floors, one dependency group per install set (`runtime`, `dashboard`, `dev`, `types`, `audit`, `infra`), and `uv.lock` pins every package with its hashes for every platform; CI runs `uv sync --locked`, which fails on a lock that no longer matches `pyproject.toml`, and its uv and ruff versions are read from the lock too.
+Change a dependency by editing `pyproject.toml` and running `uv lock`; move one package with `uv lock --upgrade-package NAME`.
+torch's CPU build comes from PyTorch's own index, declared `explicit` in `pyproject.toml` so no other package is taken from it: that index mirrors years-old copies of urllib3, idna and filelock, and an unrestricted index list resolved them and failed the audit.
+`test_only_torch_is_taken_from_the_pytorch_index` holds it.
+Semgrep is locked apart in `tools/sast/`, because it pins exact, older releases of packages the runtime shares, and one resolution held the runtime's opentelemetry-api to them.
+**Dependabot proposes version updates weekly through its `uv` ecosystem, grouped, and every one runs the whole suite before it can merge.**
+Its first run with ungrouped pip updates opened thirteen pull requests, one per package, each staling the rest; groups keep it to a few: scikit-learn alone, the rest of the model stack, everything else, and security updates.
+**A scikit-learn bump is a retrain, not a version bump.**
+`test_the_lock_holds_the_scikit_learn_every_committed_bundle_was_trained_under` fails its pull request until the committed tier-1 bundle is rebuilt under the new release, since a pickle is only guaranteed to load under the release that wrote it; `docs/runbooks/tier1-model-bundle.md` has what 1.10 changes.
+A vulnerability that cannot be fixed yet is accepted by name, never by turning a check off: an image finding goes in `.trivyignore`, a Python one as an `--ignore-vuln` on that set's `pip-audit` call, each with its reason and review date; none is accepted today.
 
 **`sast` runs Semgrep's `p/python` and `p/security-audit` rules over every tracked file, tests included, and fails on any finding.**
-`requirements-sast.txt` pins Semgrep, and `.semgrepignore` replaces Semgrep's built-in ignores, which skip every test directory, listing only directories that hold no source.
+`tools/sast/` pins Semgrep, and `.semgrepignore` replaces Semgrep's built-in ignores, which skip every test directory, listing only directories that hold no source.
 An accepted finding is waived where it occurs, as `# nosemgrep: <rule-id> - <reason>`, never by widening `.semgrepignore`; the first such waiver adds `nosemgrep` to `test_no_comments.py`'s tool pragmas in the same change.
-Semgrep's own exact pins carry seven advisories no Semgrep release yet fixes, accepted by name for `requirements-sast.txt` alone in the `dependency-audit` step, with the reason beside them.
+Semgrep pins `mcp==1.29.0` and `wcmatch~=8.3`, both below their security fixes, so `tools/sast/pyproject.toml` overrides them to the lowest fixed release in the same major line, and its audit accepts nothing.
+The override was checked by scanning this repository and a planted finding under both: the same files scanned, the same `.semgrepignore` honoured, the same findings.
+Without it, Dependabot's security jobs for `/tools/sast` failed as unresolvable on every advisory, and six advisories stayed open with no fix that could install.
 `compose.yaml` runs Postgres and the worker, its only two long-running services: the worker migrates, promotes bundled reference data when nothing is current, and runs janitor and purge when due and otherwise loops over ingest, classify, output and tier 3 in rotation, woken by a `NOTIFY` on `invoice_landing` and by its own idle poll otherwise.
 **The worker takes every core it is given, and `EINVOICE_WORKER_CPUS` / `EINVOICE_WORKER_MEMORY` are what bound it.** A tier-2 or tier-3 chunk is ONNX inference: draining the 220,288-row corpus through all three tiers held twelve cores at 1,200% CPU for hours, which is correct on a dedicated host and unusable on a shared one. Both default to `0`, which Docker reads as no limit and Compose drops from the resolved configuration, so the uncapped case is unchanged. A cap belongs with `EINVOICE_EMBEDDING_THREADS` set to the same core count, and `EINVOICE_TIER3_THREADS` (tier 3's own, 8 or the CPU count by default) at or below it: onnxruntime sizes its pool from the host's CPU count rather than the container's quota, so a capped container with an uncapped pool schedules twelve threads onto four cores' worth of quota and contends with itself. The limits reach the container rather than the process, so they hold whatever a library does with threads - which is why they are the guarantee and the thread setting is the tuning. Both are compose-only despite the `EINVOICE_` prefix, so they are listed in `test_config.py`'s `COMPOSE_ONLY_VARIABLES` beside `EINVOICE_DASHBOARD_TAG` rather than added to `config.SETTINGS`: `einvoice config show` reads a container's own environment and has nothing to say about the quota that container runs under.
 `einvoice` is the manual-command service behind the `ops` profile, so `docker compose up` never starts it; an operator runs a one-shot command against the worker's own image and `.env` with `docker compose run --rm einvoice <command>`.
