@@ -9,11 +9,13 @@ import pytest
 from einvoice import cli
 from einvoice.adapters.postgres.connection import (
     DEADLOCK_RETRIES,
+    UNPARSEABLE_DSN,
     ConnectionFailed,
     in_transaction,
     pool,
     preflight,
 )
+from einvoice.adapters.postgres.notify import PostgresWaker
 from einvoice.cli import audit as cli_audit
 from einvoice.cli import common as cli_common
 from einvoice.config import redact
@@ -62,6 +64,35 @@ def test_the_preflight_never_shows_the_password(monkeypatch):
         preflight(dsn)
 
     assert "hunter2" not in str(exc.value)
+
+
+@pytest.mark.parametrize(
+    "dsn",
+    [
+        "postgresql://u:S3cret Pw@127.0.0.1:5/x",
+        "host=127.0.0.1 port=5 user=u password=S3cret Pw dbname=x",
+        "host=127.0.0.1 port=5 user=u password='S3cret dbname=x",
+    ],
+)
+def test_an_unparseable_dsn_is_refused_without_quoting_it(dsn):
+    with pytest.raises(ConnectionFailed, match="could not be parsed") as preflighted:
+        preflight(dsn)
+    with pytest.raises(ConnectionFailed, match="could not be parsed") as listened:
+        PostgresWaker(dsn)
+
+    assert str(preflighted.value) == str(listened.value) == UNPARSEABLE_DSN
+
+
+def test_the_listener_never_logs_the_password(capsys):
+    dsn = _closed_port_dsn().replace("u:pw@", "u:p%40ss%20word@")
+
+    waker = PostgresWaker(dsn)
+    waker.close()
+
+    logged = capsys.readouterr().err
+    assert "listen connection lost" in logged
+    assert "p%40ss" not in logged
+    assert "p@ss" not in logged
 
 
 def test_a_connection_failure_exits_with_the_databases_own_message(monkeypatch, capsys):

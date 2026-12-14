@@ -124,7 +124,7 @@ A logical replica would also work but is the harder fit: it would need migration
 What running it against a replica would take:
 
 - **One new setting.** Today the dashboard reads `EINVOICE_DSN`, the same variable the worker uses, so a replica needs its own: `EINVOICE_DASHBOARD_DSN`, secret, falling back to `EINVOICE_DSN` when unset, read in `dashboard/app.py` where it builds its pool.
-- **Redaction.** `scrub_secret` and `redact` in `einvoice/config.py` are written for `EINVOICE_DSN` by name, and `einvoice/setup/common.py` lists the secret settings; both would include the new one, so its password never reaches a page or a log.
+- **Redaction.** `redact_secrets` and `redact` in `einvoice/config.py` are written for `EINVOICE_DSN` by name, and `einvoice/setup/common.py` lists the secret settings; both would include the new one, so its password never reaches a page or a log.
 - **Setup.** `einvoice setup` would ask for the replica's connection string as an optional step, check that it connects, and report whether it is a standby (`pg_is_in_recovery()`).
 - **The role.** The dashboard should connect as the read-only `dashboard` role (`docs/runbooks/dashboard.md` creates it with `GRANT einvoice_readonly`); roles are cluster-wide, so a role created on the primary exists on a physical replica.
 - **Standby settings.** On the replica, `hot_standby_feedback = on` (or a larger `max_standby_streaming_delay`), because the fold empties `metric_deltas` every minute and vacuum on the primary can otherwise cancel a dashboard query on the replica with a recovery conflict.

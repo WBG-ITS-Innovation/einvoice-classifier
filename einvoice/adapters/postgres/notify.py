@@ -4,10 +4,9 @@ import sys
 import time
 
 import psycopg
-from psycopg.conninfo import conninfo_to_dict
 
-from einvoice.adapters.postgres.connection import PREFLIGHT_TIMEOUT_SECONDS, resolve_dsn
-from einvoice.config import scrub_secret
+from einvoice.adapters.postgres.connection import connection_params, resolve_dsn
+from einvoice.config import redact_secrets
 
 CHANNEL = "einvoice_landing"
 
@@ -19,6 +18,7 @@ COALESCE_WINDOW_SECONDS = 0.05
 class PostgresWaker:
     def __init__(self, dsn: str | None = None):
         self._dsn = resolve_dsn(dsn)
+        self._params = connection_params(self._dsn)
         self._conn: psycopg.Connection | None = None
         self._failures = 0
         self._retry_at = 0.0
@@ -58,9 +58,7 @@ class PostgresWaker:
             conn.close()
 
     def _listen(self) -> None:
-        params = conninfo_to_dict(self._dsn)
-        params.setdefault("connect_timeout", int(PREFLIGHT_TIMEOUT_SECONDS))
-        conn = psycopg.connect(**params, autocommit=True)
+        conn = psycopg.connect(**self._params, autocommit=True)
         try:
             conn.execute(f"LISTEN {CHANNEL}")
         except Exception:
@@ -87,6 +85,6 @@ class PostgresWaker:
         self._retry_at = time.monotonic() + backoff
         print(
             f"warning: listen connection lost, retrying in {backoff:.0f}s: "
-            f"{scrub_secret(self._dsn, str(exc))}",
+            f"{redact_secrets(self._dsn, str(exc))}",
             file=sys.stderr,
         )

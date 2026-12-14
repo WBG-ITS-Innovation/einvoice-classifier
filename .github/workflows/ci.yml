@@ -108,21 +108,7 @@ jobs:
           activate-environment: true
           enable-cache: true
       - run: uv sync --locked --only-group audit
-      # Accepted by name, for tools/sast only. Reviewed 2026-11-20.
-      # semgrep 1.186.0, the latest release, pins mcp 1.29.0 and opentelemetry-api <1.38 exactly,
-      # so no fixed version installs beside it. mcp is imported only by the `semgrep mcp`
-      # subcommand, which the sast job never runs; opentelemetry is semgrep's telemetry, which
-      # the job runs with --metrics=off. Semgrep runs only on the CI runner over a read-only
-      # checkout and never enters an image. Drop each ID once a Semgrep release fixes it.
-      # CVE-2026-132276, reviewed 2026-11-22: semgrep 1.186.0 also pins wcmatch~=8.3, below the
-      # 11.2 that fixes a ReDoS when an attacker names the files matched against a glob; the only
-      # names semgrep globs here are this repository's own. Drop it once a Semgrep release allows
-      # wcmatch >= 11.2.
       - name: Audit every dependency group's locked set against the advisory databases
-        env:
-          SAST_ACCEPTED: >-
-            CVE-2026-59951 CVE-2026-116685 CVE-2026-116684 CVE-2026-116686 CVE-2026-115563
-            CVE-2026-114603 CVE-2026-126360 CVE-2026-132276
         run: |
           mkdir -p resolved
           for group in runtime dashboard dev types audit infra; do
@@ -133,11 +119,7 @@ jobs:
             --output-file resolved/sast.txt
           for resolved in resolved/*.txt; do
             echo "::group::$resolved"
-            ignores=()
-            if [ "$resolved" = resolved/sast.txt ]; then
-              for id in $SAST_ACCEPTED; do ignores+=(--ignore-vuln "$id"); done
-            fi
-            pip-audit --disable-pip --no-deps --progress-spinner off "${ignores[@]}" -r "$resolved"
+            pip-audit --disable-pip --no-deps --progress-spinner off -r "$resolved"
             echo "::endgroup::"
           done
 

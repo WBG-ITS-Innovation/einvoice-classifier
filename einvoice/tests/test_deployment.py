@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tomllib
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pytest
 
@@ -213,7 +214,8 @@ def test_only_torch_is_taken_from_the_pytorch_index():
         {
             package["name"]
             for package in packages
-            if "download.pytorch.org" in package.get("source", {}).get("registry", "")
+            if urlsplit(package.get("source", {}).get("registry", "")).hostname
+            == "download.pytorch.org"
         }
     )
 

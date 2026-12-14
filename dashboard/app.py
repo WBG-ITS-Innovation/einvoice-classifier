@@ -11,7 +11,7 @@ from dashboard.timeseries import COUNT_AXIS, backlog_panel, throughput_panel
 from einvoice import config
 from einvoice.adapters.postgres.connection import pool
 from einvoice.adapters.postgres.metrics import PostgresMetricsStore
-from einvoice.config import scrub_secret
+from einvoice.config import redact_secrets
 from einvoice.drift import (
     BASELINE_WEEKS,
     DriftReading,
@@ -88,7 +88,7 @@ def _drift_panel(settings: DriftSettings | str) -> None:
         drift = _read_drift(settings)
     except Exception as error:  # noqa: BLE001 - shown on the page rather than ending the dashboard
         st.error(
-            "Cannot read the drift signals: " + scrub_secret(config.dashboard_dsn(), str(error))
+            "Cannot read the drift signals: " + redact_secrets(config.dashboard_dsn(), str(error))
         )
         return
     signals = drift.signals
@@ -395,7 +395,8 @@ def main() -> None:
         read = _read(window)
     except Exception as error:  # noqa: BLE001 - shown on the page rather than ending the dashboard
         st.error(
-            "Cannot read the pipeline database: " + scrub_secret(config.dashboard_dsn(), str(error))
+            "Cannot read the pipeline database: "
+            + redact_secrets(config.dashboard_dsn(), str(error))
         )
         st.stop()
 
