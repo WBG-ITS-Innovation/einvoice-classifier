@@ -37,7 +37,7 @@ runtime = [
     # The tier-3 LLM review sheets are written as xlsx workbooks.
     "openpyxl",
     # The LLM tier 3 calls Claude on Microsoft Foundry through this SDK's Foundry client.
-    "anthropic>=2.8.0",
+    "anthropic>=2.22.0",
 ]
 # The einvoice-dashboard image. Separate from runtime because the runtime image is
 # what a fifteen-minute cron pulls: streamlit and pandas would double its size for
@@ -50,7 +50,7 @@ dashboard = [
     "psycopg-pool>=3.2",
     "pandas>=2.2",
     "altair>=5.0",
-    "pyyaml>=6.0",
+    "pyyaml>=6.0.5",
 ]
 # Development and CI: both images' sets plus training, notebooks and tests.
 dev = [
@@ -78,7 +78,7 @@ dev = [
     # runtime group with it.
     "uv",
 ]
-types = ["mypy==2.4.1"]
+types = ["mypy==2.5.0"]
 audit = ["pip-audit==2.10.1"]
 # The labelling account's Bedrock stack under labeling/infra/, deployed with the CDK.
 infra = ["aws-cdk-lib>=2.150.0", "constructs>=10.0.0"]
