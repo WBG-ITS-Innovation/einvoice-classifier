@@ -56,7 +56,7 @@ dashboard = [
 dev = [
     { include-group = "runtime" },
     { include-group = "dashboard" },
-    "onnx>=1.22.0",
+    "onnx>=1.24.0",
     "onnxscript>=0.7.2",
     "sentence-transformers",
     "nltk>=3.10.4",
